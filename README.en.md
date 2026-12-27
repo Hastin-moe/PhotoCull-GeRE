@@ -6,6 +6,8 @@
 
 Powered by a shared **memory-safe Rust optical core**, it delivers **100% read-only USB-C camera card protection (`DCIM` zero-write)**, `2400 px` `YuNet` eye/focus sharpness inspection, bit-exact half-point scoring shared with desktop [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE), optional first-party VLM editorial critique, and 1-tap `cull-handoff.json` handoff back to your desktop darkroom.
 
+> **Public Beta Rollout**: **Android Signed Beta APK is LIVE NOW** ([Download v0.9.0-rc1 APK](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1)) · **iPad & iPhone TestFlight launches `2026-12-31`** (first 50 slots, see [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md))
+
 - **Official Product & Benchmark Landing Page (GitHub Pages)**: [`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **Privacy Policy (Official App Store / TestFlight URL)**: [PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight Beta Guide (iPadOS & iPhone Pro)**: [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)

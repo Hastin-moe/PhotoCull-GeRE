@@ -6,6 +6,9 @@
 
 플랫폼 공통 **메모리 안전 Rust 광학 코어**를 탑재하여 **USB-C 카드 리더기 `DCIM` 100% 읽기 전용 보호**, `2400 px` 눈동자/초점 정밀 검사, 데스크톱 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE)와 오차 없는 0.5점 단위 평가, 4대 공식 비전 AI 에디토리얼 코멘트, 그리고 `cull-handoff.json` 데스크톱 인계를 제공합니다.
 
+> **퍼블릭 베타 출시 일정**: **Android 정식 서명 베타 APK 지금 바로 이용 가능** ([v0.9.0-rc1 다운로드](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1)) · **iPad / iPhone TestFlight `2026-12-31` 출시 예정** (선착순 50명)
+
+- **공식 소개 및 실측 벤치마크 페이지 (GitHub Pages)**: [`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **개인정보 처리방침 (App Store / TestFlight 공식 URL)**: [PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight 베타 참여 가이드**: [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
 - **Android 정식 서명 APK 설치 · 권한 감사 · SHA-256 검증**: [ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)

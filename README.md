@@ -6,6 +6,8 @@
 
 底层搭载跨端共享的**纯安全 Rust 光学内核**，在移动设备上实现 **USB-C 读卡器 `DCIM` 100% 物理只读保护**、`2400 px` 人眼/焦点精准验焦、与桌面端 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) 零偏差的 `101` 档半分制评分、可选四源官方视觉大模型图编细评，以及一键导出 `cull-handoff.json` 带回桌面无缝精修。
 
+> **公测上线状态**：**Android 正式签名测试版现已上线**（[立即下载 v0.9.0-rc1 APK](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1)） · **iPad & iPhone TestFlight 将于 `2026-12-31` 正式上线**（首批 50 席，详见 [TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)）
+
 - **双语产品宣传与实测看板主页（GitHub Pages）**：[`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **隐私政策（App Store / TestFlight 官方页面）**：[PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight 内测加入指南（iPadOS & iPhone Pro）**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)

@@ -6,6 +6,9 @@
 
 共通の**メモリ安全 Rust 光学コア**を搭載し、**USB-C カードリーダーの `DCIM` 100% 読み取り専用保護**、`2400 px` 瞳・ピント精度検査、デスクトップ版 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) と完全一致する 0.5 点刻みスコア、4 大公式視覚 AI による編集者レベルの講評、そして `cull-handoff.json` によるデスクトップ引き継ぎを実現します。
 
+> **パブリックベータ配信状況**：**Android 署名済みベータ APK 配信開始**（[v0.9.0-rc1 をダウンロード](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1)） · **iPad / iPhone TestFlight は `2026-12-31` 公開予定**（初回 50 枠）
+
+- **公式ランディングページ＆実測ボード（GitHub Pages）**：[`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **プライバシーポリシー（App Store / TestFlight 公式 URL）**：[PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight ベータ参加ガイド**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
 - **Android 署名済み APK 導入・権限監査・SHA-256 検証**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)

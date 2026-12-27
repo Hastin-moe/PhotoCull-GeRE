@@ -3,43 +3,44 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PhotoCull GeRE v0.9.0-rc1 · Read-Only Mobile Darkroom &amp; GeRE-Film 2.0-beta</title>
-  <meta name="description" content="One memory-safe Rust optical culling core across iPadOS, iPhone Pro & Android. 0 bytes written to camera DCIM cards, Exif provenance guard, cross-project Export Evaluation Mode, and standalone GPLv3 GeRE-Film 2.0-beta." />
+  <title>PhotoCull GeRE v0.9.0-rc1 · Android Beta Live Now · iPad &amp; iPhone TestFlight Dec 31</title>
+  <meta name="description" content="Read-only mobile darkroom powered by a safe Rust optical core. Android signed beta APK (15.42 MiB, 16KB aligned) is LIVE NOW; iPadOS & iPhone TestFlight launches Dec 31." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://hastin-moe.github.io/PhotoCull-GeRE/" />
 
   <!-- Open Graph / X (Twitter) Large Summary Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hastin-moe.github.io/PhotoCull-GeRE/" />
-  <meta property="og:title" content="PhotoCull GeRE v0.9.0-rc1 — Read-Only Mobile Darkroom for 61MP RAWs" />
-  <meta property="og:description" content="0 bytes written to camera cards. -57% 61MP decode RAM peak, -98.04% FFI JSON, 15.42 MiB 16KB-aligned Android APK, 191ms cold boot & standalone GPLv3 GeRE-Film 2.0-beta." />
+  <meta property="og:title" content="PhotoCull GeRE v0.9.0-rc1 — Android Beta Live Now · iPad/iPhone TestFlight Dec 31" />
+  <meta property="og:description" content="0 bytes written to camera DCIM cards. Safe Rust optical core, Camera EXIF Guard, cross-project Export Evaluation Mode, 15.42 MiB 16KB Android APK live now + Apple TestFlight launching Dec 31." />
   <meta property="og:image" content="https://hastin-moe.github.io/PhotoCull-GeRE/og-cover.png" />
   <meta property="og:image:width" content="3200" />
   <meta property="og:image:height" content="1800" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PhotoCull GeRE v0.9.0-rc1 — Read-Only Mobile Darkroom for 61MP RAWs" />
-  <meta name="twitter:description" content="Zero bytes written to DCIM cards. Safe Rust core on iPadOS, iPhone Pro & Android + Camera EXIF Guard + Export Evaluation Mode + GPLv3 GeRE-Film 2.0-beta." />
+  <meta name="twitter:title" content="PhotoCull GeRE v0.9.0-rc1 — Android Beta Live Now · iPad/iPhone TestFlight Dec 31" />
+  <meta name="twitter:description" content="Read-only mobile darkroom for 61MP RAWs. Android 16KB signed APK live now; iPad & iPhone TestFlight opens Dec 31 + GPLv3 desktop lab GeRE-Film 2.0-beta." />
   <meta name="twitter:image" content="https://hastin-moe.github.io/PhotoCull-GeRE/og-cover.png" />
 
   <style>
     :root {
-      --bg-0: #0c0d10;
-      --bg-1: #121418;
-      --bg-2: #181b21;
-      --bg-3: #20242c;
-      --line: #292e38;
-      --line-strong: #3a414f;
-      --fg-0: #f2f4f7;
-      --fg-1: #c5cbd6;
-      --fg-2: #8a92a1;
-      --amber: #db9847;
-      --amber-soft: rgba(219, 152, 71, 0.14);
-      --amber-glow: rgba(219, 152, 71, 0.28);
-      --teal: #539db8;
-      --teal-soft: rgba(83, 157, 184, 0.14);
-      --green: #43a668;
-      --green-soft: rgba(67, 166, 104, 0.14);
+      --bg-0: #0a0b0e;
+      --bg-1: #111318;
+      --bg-2: #171a21;
+      --bg-3: #1f232c;
+      --line: #272c36;
+      --line-strong: #394050;
+      --fg-0: #f3f5f8;
+      --fg-1: #c7cdd8;
+      --fg-2: #8a93a3;
+      --amber: #e09c48;
+      --amber-soft: rgba(224, 156, 72, 0.14);
+      --amber-border: rgba(224, 156, 72, 0.44);
+      --teal: #55a2be;
+      --teal-soft: rgba(85, 162, 190, 0.14);
+      --green: #42b26d;
+      --green-soft: rgba(66, 178, 109, 0.14);
+      --green-border: rgba(66, 178, 109, 0.46);
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Inter", "Segoe UI", sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --radius-lg: 18px;
@@ -51,8 +52,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1100px 560px at 82% -8%, rgba(219, 152, 71, 0.09), transparent 62%),
-        radial-gradient(900px 520px at 10% 18%, rgba(83, 157, 184, 0.06), transparent 60%),
+        radial-gradient(1200px 580px at 84% -6%, rgba(224, 156, 72, 0.10), transparent 62%),
+        radial-gradient(960px 520px at 8% 12%, rgba(66, 178, 109, 0.07), transparent 58%),
         var(--bg-0);
       color: var(--fg-0);
       font-family: var(--sans);
@@ -69,17 +70,55 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
       background-size: 64px 64px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.22) 65%, transparent);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.88), rgba(0,0,0,0.18) 65%, transparent);
     }
 
+    /* Release Status Ribbon */
+    .status-ribbon {
+      position: relative;
+      z-index: 55;
+      background: linear-gradient(90deg, rgba(66, 178, 109, 0.14) 0%, rgba(17, 19, 24, 0.96) 48%, rgba(224, 156, 72, 0.14) 100%);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .ribbon-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 24px;
+    }
+    .rb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--fg-1);
+    }
+    .rb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .rb-dot.live { background: var(--green); box-shadow: 0 0 9px rgba(66, 178, 109, 0.9); }
+    .rb-dot.soon { background: var(--amber); box-shadow: 0 0 9px rgba(224, 156, 72, 0.85); }
+    .rb-item strong.live { color: var(--green); }
+    .rb-item strong.soon { color: var(--amber); }
+    .rb-sep { color: var(--line-strong); }
+
+    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 13, 16, 0.88);
+      background: rgba(10, 11, 14, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
@@ -113,7 +152,7 @@
       height: 14px;
       border: 1.8px solid var(--amber);
       transform: rotate(45deg);
-      box-shadow: 0 0 12px var(--amber-glow);
+      box-shadow: 0 0 12px rgba(224, 156, 72, 0.35);
     }
     .reticle-mark::after {
       content: "";
@@ -124,7 +163,7 @@
       background: var(--amber);
     }
     .brand-title {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -134,7 +173,7 @@
       font-size: 11px;
       color: var(--amber);
       background: var(--amber-soft);
-      border: 1px solid rgba(219, 152, 71, 0.35);
+      border: 1px solid rgba(224, 156, 72, 0.38);
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -144,11 +183,7 @@
       gap: 20px;
       font-size: 13px;
     }
-    .nav-links a {
-      color: var(--fg-2);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
+    .nav-links a { color: var(--fg-2); text-decoration: none; transition: color 0.15s; }
     .nav-links a:hover { color: var(--fg-0); }
     .lang-pill {
       display: inline-flex;
@@ -168,12 +203,8 @@
       padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .lang-pill button.active {
-      background: var(--amber);
-      color: #111215;
-    }
+    .lang-pill button.active { background: var(--amber); color: #101114; }
 
     main {
       position: relative;
@@ -183,10 +214,11 @@
       padding: 0 24px 80px;
     }
 
+    /* HERO */
     .hero {
-      padding: 60px 0 46px;
+      padding: 52px 0 46px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 40px;
       align-items: center;
       border-bottom: 1px solid var(--line);
@@ -194,7 +226,7 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--mono);
       font-size: 11.5px;
       letter-spacing: 0.11em;
@@ -202,23 +234,16 @@
       color: var(--amber);
       margin-bottom: 16px;
     }
-    .eyebrow .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(67, 166, 104, 0.8);
-    }
     .hero h1 {
       margin: 0 0 18px;
       font-size: clamp(32px, 4.1vw, 50px);
-      line-height: 1.13;
-      font-weight: 800;
+      line-height: 1.12;
+      font-weight: 850;
       letter-spacing: -0.025em;
     }
     .hero h1 .accent { color: var(--amber); }
     .hero-lead {
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       font-size: 15.8px;
       color: var(--fg-1);
       max-width: 600px;
@@ -245,11 +270,8 @@
     .stat-val.amber { color: var(--amber); }
     .stat-val.teal { color: var(--teal); }
     .stat-val.green { color: var(--green); }
-    .stat-lbl {
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: var(--fg-2);
-    }
+    .stat-lbl { margin-top: 4px; font-size: 11.5px; color: var(--fg-2); }
+
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -269,87 +291,90 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .btn-primary {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #111215;
+    .btn-live {
+      background: var(--green);
+      border-color: var(--green);
+      color: #09130d;
     }
-    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-live:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-amber {
+      background: rgba(224, 156, 72, 0.14);
+      border-color: var(--amber-border);
+      color: #f6ca8c;
+    }
+    .btn-amber:hover { background: rgba(224, 156, 72, 0.22); }
     .btn-secondary {
       background: var(--bg-2);
       color: var(--fg-0);
     }
     .btn-secondary:hover { border-color: var(--amber); }
-    .cta-meta {
-      width: 100%;
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--fg-2);
-    }
 
-    .hud-frame {
-      background: linear-gradient(160deg, #171a21 0%, #101217 100%);
+    /* Interactive Darkroom Viewfinder Mockup (Right Hero) */
+    .vf-frame {
+      background: linear-gradient(165deg, #161920 0%, #0d0f14 100%);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      padding: 18px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.62);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .hud-header {
+    .vf-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--mono);
       font-size: 11px;
       color: var(--fg-2);
-      padding-bottom: 14px;
+      padding-bottom: 11px;
       border-bottom: 1px solid var(--line);
     }
-    .hud-tag {
-      color: var(--green);
-      background: var(--green-soft);
-      border: 1px solid rgba(67, 166, 104, 0.35);
+    .vf-chip {
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 4px;
-      font-weight: 600;
+      font-size: 10.5px;
     }
-    .hud-optic {
-      padding: 16px 0;
+    .vf-chip.green { color: var(--green); background: var(--green-soft); border: 1px solid var(--green-border); }
+    .vf-chip.amber { color: var(--amber); background: var(--amber-soft); border: 1px solid var(--amber-border); }
+
+    .vf-screen {
+      background: #090a0d;
+      border: 1px solid #262b36;
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .vf-screen svg { width: 100%; height: auto; display: block; }
+
+    .vf-schedule {
       display: grid;
-      place-items: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .hud-optic svg {
-      width: 100%;
-      max-width: 390px;
-      height: auto;
-      display: block;
-    }
-    .hud-footer {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    .hud-cell {
-      background: rgba(12, 13, 16, 0.72);
+    .vf-plat {
+      background: rgba(12, 14, 18, 0.85);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 11px 13px;
     }
-    .hud-cell .k {
+    .vf-plat.live { border-color: var(--green-border); background: rgba(66, 178, 109, 0.06); }
+    .vf-plat.soon { border-color: var(--amber-border); background: rgba(224, 156, 72, 0.06); }
+    .vf-plat .p-tag {
       font-family: var(--mono);
       font-size: 10px;
-      color: var(--fg-2);
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .hud-cell .v {
-      font-family: var(--mono);
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .vf-plat.live .p-tag { color: var(--green); }
+    .vf-plat.soon .p-tag { color: var(--amber); }
+    .vf-plat .p-name { font-size: 14px; font-weight: 800; margin: 3px 0 2px; }
+    .vf-plat .p-sub { font-family: var(--mono); font-size: 11px; color: var(--fg-2); }
 
+    /* Section Header */
     section.block { padding: 54px 0 0; }
     .sec-head {
       display: flex;
@@ -367,23 +392,67 @@
       color: var(--amber);
       margin-bottom: 6px;
     }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-    .sec-note {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--fg-2);
-    }
+    .sec-head h2 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.015em; }
+    .sec-note { font-family: var(--mono); font-size: 12px; color: var(--fg-2); }
 
-    .bento {
+    /* Dual-Platform Release Schedule Deck */
+    .release-deck {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .rel-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 16px;
     }
+    .rel-card.live {
+      background: linear-gradient(155deg, rgba(66, 178, 109, 0.09) 0%, var(--bg-1) 55%);
+      border-color: var(--green-border);
+    }
+    .rel-card.soon {
+      background: linear-gradient(155deg, rgba(224, 156, 72, 0.09) 0%, var(--bg-1) 55%);
+      border-color: var(--amber-border);
+    }
+    .rel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .rel-card.live .rel-badge { color: var(--green); background: var(--green-soft); border: 1px solid var(--green-border); }
+    .rel-card.soon .rel-badge { color: var(--amber); background: var(--amber-soft); border: 1px solid var(--amber-border); }
+    .rel-card h3 { margin: 8px 0 6px; font-size: 21px; font-weight: 800; }
+    .rel-card p { margin: 0; font-size: 14px; color: var(--fg-1); }
+    .rel-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .rel-spec {
+      background: rgba(10, 11, 14, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: var(--fg-1);
+    }
+    .rel-spec span { display: block; font-size: 10px; color: var(--fg-2); margin-bottom: 2px; text-transform: uppercase; }
+    .rel-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* Bento Feature Grid */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
     .b-card {
       background: var(--bg-1);
       border: 1px solid var(--line);
@@ -398,8 +467,8 @@
     .b-card.span-5 { grid-column: span 5; }
     .b-card.span-4 { grid-column: span 4; }
     .b-card.featured {
-      background: linear-gradient(155deg, rgba(219, 152, 71, 0.08) 0%, var(--bg-1) 58%);
-      border-color: rgba(219, 152, 71, 0.38);
+      background: linear-gradient(155deg, rgba(224, 156, 72, 0.08) 0%, var(--bg-1) 58%);
+      border-color: rgba(224, 156, 72, 0.38);
     }
     .b-tag {
       font-family: var(--mono);
@@ -411,23 +480,9 @@
     }
     .b-tag.teal { color: var(--teal); }
     .b-tag.green { color: var(--green); }
-    .b-card h3 {
-      margin: 6px 0 8px;
-      font-size: 18px;
-      font-weight: 750;
-      line-height: 1.3;
-    }
-    .b-card p {
-      margin: 0;
-      font-size: 13.8px;
-      color: var(--fg-1);
-    }
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 4px;
-    }
+    .b-card h3 { margin: 6px 0 8px; font-size: 18px; font-weight: 750; line-height: 1.3; }
+    .b-card p { margin: 0; font-size: 13.8px; color: var(--fg-1); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
     .pill {
       font-family: var(--mono);
       font-size: 11.5px;
@@ -437,62 +492,29 @@
       padding: 4px 10px;
       border-radius: 6px;
     }
-    .pill.amber {
-      color: #f4c98e;
-      border-color: rgba(219, 152, 71, 0.35);
-      background: rgba(219, 152, 71, 0.09);
-    }
+    .pill.amber { color: #f5cc91; border-color: rgba(224, 156, 72, 0.35); background: rgba(224, 156, 72, 0.09); }
 
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
+    /* Benchmarks */
+    .bench-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .bench-item {
       background: var(--bg-1);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 18px 20px;
     }
-    .bench-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
+    .bench-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
     .bench-name { font-size: 14px; font-weight: 700; }
-    .bench-metric {
-      font-family: var(--mono);
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--amber);
-      white-space: nowrap;
-    }
+    .bench-metric { font-family: var(--mono); font-size: 17px; font-weight: 800; color: var(--amber); white-space: nowrap; }
     .bench-metric.green { color: var(--green); }
     .bench-metric.teal { color: var(--teal); }
-    .bench-sub {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--fg-2);
-      margin-bottom: 12px;
-    }
-    .track {
-      height: 8px;
-      border-radius: 999px;
-      background: #0d0e11;
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
+    .bench-sub { font-family: var(--mono); font-size: 11.5px; color: var(--fg-2); margin-bottom: 12px; }
+    .track { height: 8px; border-radius: 999px; background: #0d0e11; border: 1px solid var(--line); overflow: hidden; }
     .fill { height: 100%; border-radius: 999px; background: var(--amber); }
     .fill.green { background: var(--green); }
     .fill.teal { background: var(--teal); }
 
-    .eco-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
+    /* Ecosystem */
+    .eco-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .eco-card {
       background: var(--bg-1);
       border: 1px solid var(--line);
@@ -503,12 +525,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .eco-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .eco-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .eco-title { font-weight: 800; font-size: 15px; }
     .eco-status {
       font-family: var(--mono);
@@ -517,54 +534,32 @@
       border-radius: 4px;
       background: var(--green-soft);
       color: var(--green);
-      border: 1px solid rgba(67, 166, 104, 0.35);
+      border: 1px solid rgba(66, 178, 109, 0.35);
       white-space: nowrap;
     }
-    .eco-status.neutral {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border-color: rgba(83, 157, 184, 0.35);
-    }
-    .eco-meta { font-family: var(--mono); font-size: 11.5px; color: var(--fg-2); }
+    .eco-status.neutral { background: var(--teal-soft); color: var(--teal); border-color: rgba(85, 162, 190, 0.35); }
+    .eco-meta { font-family: var(--mono); font-size: 11.5px; color: var(--fg-2); margin: 6px 0 8px; }
     .eco-desc { font-size: 13px; color: var(--fg-1); margin: 0; }
-    .eco-link {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--amber);
-      text-decoration: none;
-    }
+    .eco-link { font-family: var(--mono); font-size: 12px; color: var(--amber); text-decoration: none; }
     .eco-link:hover { text-decoration: underline; }
 
-    /* Beta & Verification Box */
-    .beta-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
+    /* Checksum Trust Strip */
+    .checksum-strip {
       margin-top: 20px;
-    }
-    .beta-box {
       background: var(--bg-1);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 22px 24px;
-    }
-    .beta-box.hl { border-color: rgba(219, 152, 71, 0.42); }
-    .beta-list {
-      margin: 12px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.8px;
-      color: var(--fg-1);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: center;
     }
     .checksum-box {
-      margin-top: 12px;
       background: var(--bg-0);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: var(--mono);
       font-size: 11.2px;
       color: var(--fg-1);
@@ -573,7 +568,6 @@
     }
     .checksum-box strong { color: var(--amber); }
     .copy-btn {
-      margin-top: 12px;
       background: var(--bg-2);
       color: var(--fg-0);
       border: 1px solid var(--line-strong);
@@ -583,15 +577,14 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     .copy-btn:hover { border-color: var(--amber); color: var(--amber); }
 
-    /* Gallery of Pre-Rendered 16:9 X Media Cards */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
+    /* Gallery Grid (Live Web View) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .gallery-card {
       background: var(--bg-1);
       border: 1px solid var(--line);
@@ -612,19 +605,187 @@
     .gallery-bar a {
       color: var(--amber);
       text-decoration: none;
-      border: 1px solid rgba(219, 152, 71, 0.35);
+      border: 1px solid rgba(224, 156, 72, 0.35);
       padding: 3px 9px;
       border-radius: 6px;
       font-size: 11px;
     }
     .gallery-bar a:hover { background: var(--amber-soft); }
-    .gallery-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      border: 1px solid #252a35;
+    .gallery-card img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #252a35; }
+
+    /* Hidden Card-Export Templates (Only shown when ?card=1..4 is passed for 1600x900 PNG rendering) */
+    #card-export-stage { display: none; }
+    body.card-only { background: #0c0e12; overflow: hidden; }
+    body.card-only .grid-bg,
+    body.card-only .status-ribbon,
+    body.card-only .topbar,
+    body.card-only main { display: none !important; }
+    body.card-only #card-export-stage { display: block; }
+    .x-export-wrap { display: none; }
+    .x-export-wrap.active-export { display: block; }
+
+    .x-stage {
+      width: 1600px;
+      height: 900px;
+      padding: 40px 58px;
+      background:
+        radial-gradient(660px 380px at 88% 10%, rgba(224, 156, 72, 0.14), transparent 64%),
+        radial-gradient(560px 360px at 8% 90%, rgba(66, 178, 109, 0.10), transparent 64%),
+        #0b0d11;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+    .x-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+    .x-stage > * { position: relative; z-index: 1; }
+    .xs-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 15.5px;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #282e39;
+      padding-bottom: 14px;
+    }
+    .xs-top .right { color: var(--fg-2); }
+    .xs-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; }
+    .xs-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--fg-2);
+      border-top: 1px solid #282e39;
+      padding-top: 14px;
+    }
+
+    /* Card 1 (Launch + Dual Schedule) */
+    .c1-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 46px; align-items: center; }
+    .c1-title { font-size: 54px; font-weight: 850; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 18px; }
+    .c1-sub { font-size: 20px; color: var(--fg-1); margin: 0 0 28px; line-height: 1.5; }
+    .c1-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .c1-kpi { background: rgba(21, 24, 31, 0.94); border: 1px solid #2e3442; border-radius: 12px; padding: 18px 14px; }
+    .c1-kpi .n { font-family: var(--mono); font-size: 31px; font-weight: 800; color: var(--amber); line-height: 1.1; }
+    .c1-kpi .n.teal { color: var(--teal); }
+    .c1-kpi .n.green { color: var(--green); }
+    .c1-kpi .t { margin-top: 6px; font-size: 14px; color: var(--fg-2); }
+
+    .c1-right { display: flex; flex-direction: column; gap: 14px; }
+    .c1-plat-card {
+      border-radius: 16px;
+      padding: 22px 24px;
+      border: 1.5px solid #2e3442;
+      background: #13161d;
+    }
+    .c1-plat-card.live {
+      border-color: rgba(66, 178, 109, 0.65);
+      background: linear-gradient(155deg, rgba(66, 178, 109, 0.13) 0%, #12161b 65%);
+    }
+    .c1-plat-card.soon {
+      border-color: rgba(224, 156, 72, 0.65);
+      background: linear-gradient(155deg, rgba(224, 156, 72, 0.13) 0%, #14161c 65%);
+    }
+    .c1-p-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .c1-plat-card.live .c1-p-badge { color: var(--green); }
+    .c1-plat-card.soon .c1-p-badge { color: var(--amber); }
+    .c1-p-title { font-size: 25px; font-weight: 800; margin: 0 0 6px; }
+    .c1-p-desc { font-family: var(--mono); font-size: 14.5px; color: var(--fg-1); line-height: 1.5; margin: 0; }
+
+    /* Cards 2 / 3 / 4 */
+    .c2-title { font-size: 40px; font-weight: 850; margin: 0 0 26px; letter-spacing: -0.02em; }
+    .c2-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .c2-col {
+      background: #14171e;
+      border: 1px solid #2e3440;
+      border-radius: 16px;
+      padding: 28px;
+      min-height: 492px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .c2-col.hl { border-color: rgba(224, 156, 72, 0.58); }
+    .c2-col .num { font-family: var(--mono); font-size: 14.5px; color: var(--amber); font-weight: 700; }
+    .c2-col h4 { margin: 8px 0 12px; font-size: 25px; font-weight: 800; line-height: 1.25; }
+    .c2-col p { margin: 0; font-size: 17.5px; color: var(--fg-1); line-height: 1.55; }
+    .c2-chip {
+      font-family: var(--mono);
+      font-size: 14.5px;
+      color: var(--fg-0);
+      background: #0c0e12;
+      border: 1px solid #2a303c;
+      border-radius: 10px;
+      padding: 14px 16px;
+      line-height: 1.65;
+    }
+
+    .c3-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 26px; }
+    .c3-box { background: #14171e; border: 1px solid #2d3340; border-radius: 14px; padding: 28px 30px; }
+    .c3-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .c3-head .k { font-size: 19px; font-weight: 750; }
+    .c3-head .v { font-family: var(--mono); font-size: 31px; font-weight: 800; color: var(--amber); }
+    .c3-head .v.green { color: var(--green); }
+    .c3-head .v.teal { color: var(--teal); }
+    .c3-desc { font-family: var(--mono); font-size: 15px; color: var(--fg-2); margin-bottom: 14px; }
+    .c3-bar { height: 12px; border-radius: 999px; background: #0b0d11; border: 1px solid #292f3b; overflow: hidden; }
+    .c3-fill { height: 100%; border-radius: 999px; background: var(--amber); }
+    .c3-fill.green { background: var(--green); }
+    .c3-fill.teal { background: var(--teal); }
+
+    .c4-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .c4-panel {
+      background: #14171e;
+      border: 1.5px solid #2e3440;
+      border-radius: 16px;
+      padding: 30px 32px;
+      min-height: 472px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .c4-panel.amber { border-color: rgba(224, 156, 72, 0.55); }
+    .c4-panel.teal { border-color: rgba(85, 162, 190, 0.55); }
+    .c4-panel h4 { margin: 8px 0 14px; font-size: 29px; font-weight: 800; }
+    .c4-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17.5px; color: var(--fg-1); }
+    .c4-list li { padding-left: 16px; position: relative; }
+    .c4-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      transform: rotate(45deg);
+    }
+    .c4-panel.teal .c4-list li::before { background: var(--teal); }
 
     footer {
       margin-top: 64px;
@@ -640,16 +801,33 @@
     }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 38px 0 34px; }
+      .hero { grid-template-columns: 1fr; padding: 36px 0 32px; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .release-deck, .bench-grid, .eco-grid, .checksum-strip, .gallery-grid { grid-template-columns: 1fr; }
       .b-card.span-7, .b-card.span-5, .b-card.span-4 { grid-column: span 12; }
-      .bench-grid, .eco-grid, .beta-grid, .gallery-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="grid-bg"></div>
+
+  <!-- DUAL-PLATFORM RELEASE STATUS RIBBON -->
+  <div class="status-ribbon">
+    <div class="ribbon-inner">
+      <span class="rb-item">
+        <span class="rb-dot live"></span>
+        <strong class="live"><span class="zh">ANDROID 测试版 · 现已上线</span><span class="en">ANDROID BETA · LIVE NOW</span></strong>
+        <span><span class="zh">v0.9.0-rc1 正式签名 APK 立即下载</span><span class="en">Signed 16KB APK Ready on GitHub</span></span>
+      </span>
+      <span class="rb-sep">|</span>
+      <span class="rb-item">
+        <span class="rb-dot soon"></span>
+        <strong class="soon"><span class="zh">iPad &amp; iPhone TestFlight · 12 月 31 日上线</span><span class="en">iPad &amp; iPhone TestFlight · DEC 31</span></strong>
+        <span><span class="zh">Apple Universal 首批 50 席开放预约</span><span class="en">50 Initial Slots Opening Dec 31</span></span>
+      </span>
+    </div>
+  </div>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -659,11 +837,11 @@
         <span class="brand-badge">v0.9.0-rc1</span>
       </a>
       <nav class="nav-links">
+        <a href="#schedule"><span class="zh">下载与排期</span><span class="en">Release Schedule</span></a>
         <a href="#highlights"><span class="zh">核心升级</span><span class="en">Highlights</span></a>
         <a href="#benchmarks"><span class="zh">实测数据</span><span class="en">Benchmarks</span></a>
         <a href="#ecosystem"><span class="zh">独立生态</span><span class="en">Ecosystem</span></a>
-        <a href="#beta"><span class="zh">公测与验签</span><span class="en">Public Beta</span></a>
-        <a href="#gallery"><span class="zh">宣传卡图库</span><span class="en">Media Kit</span></a>
+        <a href="#gallery"><span class="zh">X 宣传卡</span><span class="en">X Media Kit</span></a>
       </nav>
       <div class="lang-pill" role="group" aria-label="Language switcher">
         <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
@@ -673,20 +851,20 @@
   </header>
 
   <main id="top">
+    <!-- HERO -->
     <section class="hero">
       <div>
         <div class="eyebrow">
-          <span class="dot"></span>
-          <span class="zh">2026-12-28 全量复核通过 · 移动暗房公测与桌面胶片开源</span>
-          <span class="en">AUDITED 2026-12-28 · PUBLIC BETA &amp; OPEN-SOURCE FILM LAB</span>
+          <span class="zh">SAFE RUST OPTICAL CORE · PURE CIE L* DARKROOM</span>
+          <span class="en">SAFE RUST OPTICAL CORE · PURE CIE L* DARKROOM</span>
         </div>
         <h1>
           <span class="zh">相机卡直插手机平板，<br /><span class="accent">零写卡</span>秒筛 61MP 原片</span>
           <span class="en">Read-Only Mobile Darkroom.<br />Cull <span class="accent">61MP RAWs</span> Off Any Card.</span>
         </h1>
         <p class="hero-lead">
-          <span class="zh">一套零 <code>mmap</code> 的纯安全 Rust 光学选片内核，原生运行于 <strong>iPadOS / iPhone Pro</strong>（SwiftUI + C-ABI）与 <strong>Android 旗舰</strong>（Compose + 16 KB 页对齐 JNI）。全新升级相机实拍 Exif 准入守卫、5 档场景张数下拉与跨项目「评价模式 · 已导出目录」，协同开源桌面胶片暗房 <strong>GeRE-Film 2.0-beta</strong> 同步公测。</span>
-          <span class="en">One memory-safe, zero-<code>mmap</code> Rust optical core powering native <strong>iPadOS / iPhone Pro</strong> (SwiftUI + C-ABI) and <strong>Android</strong> (Compose + 16 KB aligned JNI). Now with Camera EXIF Provenance Guard, 5-mode scene picking, and cross-project Export Evaluation Mode — alongside standalone GPLv3 desktop lab <strong>GeRE-Film 2.0-beta</strong>.</span>
+          <span class="zh">一套零 <code>mmap</code> 的纯安全 Rust 光学选片内核，同时原生驱动 <strong>Android</strong> 与 <strong>iPadOS / iPhone Pro</strong>。全新内置相机实拍 Exif 准入守卫、5 档场景张数下拉与跨项目「评价模式 · 已导出目录」。<strong>Android 正式签名测试版现已上线</strong>，<strong>iPad / iPhone TestFlight 将于 12 月 31 日正式开放</strong>。</span>
+          <span class="en">One memory-safe, zero-<code>mmap</code> Rust optical core powering native <strong>Android</strong> and <strong>iPadOS / iPhone Pro</strong> — with Camera EXIF Provenance Guard, 5-mode scene picking, and cross-project Export Evaluation Mode. <strong>Android Beta APK is LIVE NOW</strong>; <strong>iPad &amp; iPhone TestFlight launches December 31</strong>.</span>
         </p>
 
         <div class="hero-stats">
@@ -709,76 +887,169 @@
         </div>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases" target="_blank" rel="noopener">
-            <span class="zh">下载 Android 签名 APK (v0.9.0-rc1)</span>
-            <span class="en">Download Signed Android APK (v0.9.0-rc1)</span>
+          <a class="btn btn-live" href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases/download/v0.9.0-rc1/PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk">
+            <span class="zh">立即下载 Android 测试版 APK</span>
+            <span class="en">Download Android Beta APK Now</span>
           </a>
-          <a class="btn btn-secondary" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/TESTFLIGHT_GUIDE.md" target="_blank" rel="noopener">
-            <span class="zh">Apple TestFlight 内测指南</span>
-            <span class="en">Apple TestFlight Guide</span>
+          <a class="btn btn-amber" href="#schedule">
+            <span class="zh">iPad / iPhone TestFlight（12月31日）</span>
+            <span class="en">iPad / iPhone TestFlight (Dec 31)</span>
           </a>
           <a class="btn btn-secondary" href="https://github.com/Hastin-moe/GeRE-Film" target="_blank" rel="noopener">
             <span class="zh">GeRE-Film 2.0 开源</span>
             <span class="en">GeRE-Film 2.0 (GPLv3)</span>
           </a>
-          <div class="cta-meta">
-            <span class="zh">Apple TestFlight 首批 50 席（iPad M2–M5 · iPhone 15–17 Pro） · Android 正式签名 APK · 5 语 643 词条全绿</span>
-            <span class="en">Apple TestFlight (50 initial slots: iPad M2–M5 &amp; iPhone 15–17 Pro) · Signed Android APK · 643 × 5 Locales Verified</span>
-          </div>
         </div>
       </div>
 
-      <div class="hud-frame" aria-label="Optical Telemetry Diagram">
-        <div class="hud-header">
-          <span>OPTICAL CORE · RUST SAFE FFI</span>
-          <span class="hud-tag">ALL GATES PASS · 2026-12-28</span>
+      <!-- Right Darkroom Viewfinder Mockup + Live Dual Schedule -->
+      <div class="vf-frame" aria-label="Darkroom Viewfinder & Release Status">
+        <div class="vf-top">
+          <span>LIGHTTABLE HUD · 2400PX EYE OPTICS</span>
+          <span class="vf-chip green">EXIF GUARD PASS · DCIM RO</span>
         </div>
-        <div class="hud-optic">
-          <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="210" cy="140" r="118" stroke="#2c3240" stroke-width="1.2" stroke-dasharray="3 6" />
-            <circle cx="210" cy="140" r="96" stroke="#3a4254" stroke-width="1.4" />
-            <circle cx="210" cy="140" r="64" stroke="#db9847" stroke-opacity="0.48" stroke-width="1.2" />
-            <g stroke="#2a303d" stroke-width="1">
-              <line x1="210" y1="12" x2="210" y2="54" />
-              <line x1="210" y1="226" x2="210" y2="268" />
-              <line x1="82" y1="140" x2="124" y2="140" />
-              <line x1="296" y1="140" x2="338" y2="140" />
-              <line x1="120" y1="50" x2="148" y2="78" />
-              <line x1="272" y1="202" x2="300" y2="230" />
-              <line x1="300" y1="50" x2="272" y2="78" />
-              <line x1="148" y1="202" x2="120" y2="230" />
-            </g>
-            <rect x="191" y="121" width="38" height="38" transform="rotate(45 210 140)" stroke="#db9847" stroke-width="2" fill="rgba(219,152,71,0.08)" />
-            <circle cx="210" cy="140" r="3.5" fill="#db9847" />
-            <path d="M26 42 V24 H44" stroke="#539db8" stroke-width="1.6" />
-            <path d="M376 24 H394 V42" stroke="#539db8" stroke-width="1.6" />
-            <path d="M26 238 V256 H44" stroke="#539db8" stroke-width="1.6" />
-            <path d="M376 256 H394 V238" stroke="#539db8" stroke-width="1.6" />
-            <text x="36" y="42" fill="#8a92a1" font-family="ui-monospace, monospace" font-size="10">EYE-AF 2400PX</text>
-            <text x="316" y="42" fill="#43a668" font-family="ui-monospace, monospace" font-size="10">DCIM: RO</text>
-            <text x="36" y="246" fill="#8a92a1" font-family="ui-monospace, monospace" font-size="10">EXIF GUARD: ON</text>
-            <text x="292" y="246" fill="#db9847" font-family="ui-monospace, monospace" font-size="10">SCHEMA 2 SYNC</text>
-            <text x="210" y="194" text-anchor="middle" fill="#f2f4f7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HALF-POINT 101/101 · 0.00 DIFF</text>
+        <div class="vf-screen">
+          <svg viewBox="0 0 460 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rule of thirds hairline -->
+            <line x1="153" y1="12" x2="153" y2="236" stroke="#1e232d" stroke-width="1" />
+            <line x1="306" y1="12" x2="306" y2="236" stroke="#1e232d" stroke-width="1" />
+            <line x1="16" y1="86" x2="444" y2="86" stroke="#1e232d" stroke-width="1" />
+            <line x1="16" y1="162" x2="444" y2="162" stroke="#1e232d" stroke-width="1" />
+            <!-- Viewfinder brackets -->
+            <path d="M18 32 V16 H34" stroke="#55a2be" stroke-width="1.6" />
+            <path d="M426 16 H442 V32" stroke="#55a2be" stroke-width="1.6" />
+            <path d="M18 216 V232 H34" stroke="#55a2be" stroke-width="1.6" />
+            <path d="M426 232 H442 V216" stroke="#55a2be" stroke-width="1.6" />
+            <!-- Optical aperture reticle on left-center -->
+            <circle cx="154" cy="124" r="68" stroke="#2f3644" stroke-width="1.2" stroke-dasharray="3 5" />
+            <circle cx="154" cy="124" r="46" stroke="#e09c48" stroke-opacity="0.48" stroke-width="1.2" />
+            <rect x="139" y="109" width="30" height="30" transform="rotate(45 154 124)" stroke="#e09c48" stroke-width="2" fill="rgba(224,156,72,0.1)" />
+            <circle cx="154" cy="124" r="3" fill="#e09c48" />
+            <!-- Focus connector line to 1:1 Eye Slice box -->
+            <path d="M178 124 H254" stroke="#e09c48" stroke-width="1.2" stroke-dasharray="4 3" />
+            <!-- 1:1 Live Eye Optical Slice Card -->
+            <rect x="256" y="42" width="166" height="164" rx="10" fill="#13171f" stroke="#e09c48" stroke-opacity="0.65" stroke-width="1.4" />
+            <text x="270" y="64" fill="#e09c48" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1:1 EYE SLICE · LOCK</text>
+            <line x1="270" y1="74" x2="408" y2="74" stroke="#282f3b" stroke-width="1" />
+            <text x="270" y="96" fill="#f3f5f8" font-family="ui-monospace, monospace" font-size="22" font-weight="800">9.5 / 10</text>
+            <text x="270" y="116" fill="#42b26d" font-family="ui-monospace, monospace" font-size="10.5">YUNET EYE SHARP: OK</text>
+            <text x="270" y="136" fill="#8a93a3" font-family="ui-monospace, monospace" font-size="10">ARW · 61MP · f/1.4</text>
+            <text x="270" y="154" fill="#8a93a3" font-family="ui-monospace, monospace" font-size="10">BUS: 347.3 MB/s</text>
+            <rect x="270" y="170" width="138" height="22" rx="5" fill="rgba(66,178,109,0.16)" stroke="rgba(66,178,109,0.45)" />
+            <text x="339" y="185" text-anchor="middle" fill="#42b26d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">0 BYTE WRITTEN</text>
+            <!-- Top/Bottom EXIF telemetry -->
+            <text x="28" y="34" fill="#8a93a3" font-family="ui-monospace, monospace" font-size="10">1/1000s · ISO 100 · 50mm</text>
+            <text x="28" y="222" fill="#8a93a3" font-family="ui-monospace, monospace" font-size="10">HALF-POINT 101/101 · 0.00 DIFF</text>
           </svg>
         </div>
-        <div class="hud-footer">
-          <div class="hud-cell"><div class="k">M4 Card Bus</div><div class="v">347.3 MB/s</div></div>
-          <div class="hud-cell"><div class="k">Android Heap</div><div class="v">8.11 MiB</div></div>
-          <div class="hud-cell"><div class="k">FFI Finalize</div><div class="v">-98.04%</div></div>
+        <div class="vf-schedule">
+          <div class="vf-plat live">
+            <div class="p-tag">● LIVE NOW</div>
+            <div class="p-name">Android Beta</div>
+            <div class="p-sub">15.42 MiB · 16KB Signed APK</div>
+          </div>
+          <div class="vf-plat soon">
+            <div class="p-tag">◆ DEC 31 LAUNCH</div>
+            <div class="p-name">iPad &amp; iPhone</div>
+            <div class="p-sub">TestFlight · First 50 Slots</div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- SECTION 0: DUAL-PLATFORM RELEASE SCHEDULE & DIRECT DOWNLOAD -->
+    <section class="block" id="schedule">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">00 / PUBLIC BETA SCHEDULE · DUAL-PLATFORM ROLLOUT</div>
+          <h2>
+            <span class="zh">双端公测上线节奏：安卓现已开放下载，苹果 12 月 31 日上线</span>
+            <span class="en">Public Beta Rollout: Android Live Today · Apple TestFlight Dec 31</span>
+          </h2>
+        </div>
+        <div class="sec-note">Zero Telemetry Server · Zero Middleman AI Fees</div>
+      </div>
+
+      <div class="release-deck">
+        <!-- ANDROID LIVE NOW -->
+        <article class="rel-card live">
+          <div>
+            <div class="rel-badge"><span class="rb-dot live"></span><span class="zh">现已上线 · 立即安装</span><span class="en">LIVE NOW · AVAILABLE TODAY</span></div>
+            <h3>
+              <span class="zh">Android 正式签名测试版（手机 &amp; 平板通用）</span>
+              <span class="en">Android Signed Public Beta (Phones &amp; Tablets)</span>
+            </h3>
+            <p>
+              <span class="zh">现已在 GitHub Releases 开放直链下载。采用 Darkroom × Photomator 暗房交互，内置 <code>ImageDecoder</code> 全格式硬解通 Rust 内核，完整通过 <code>16 KB</code> 内核页边界对齐与零高危权限审计。</span>
+              <span class="en">Available right now on GitHub Releases. Features our redesigned Android darkroom UI, sRGB strip hardware decoding into Rust for PNG/HEIC/WebP, 16 KB page alignment, and zero external storage write permissions.</span>
+            </p>
+          </div>
+          <div class="rel-specs">
+            <div class="rel-spec"><span>Version &amp; Size</span>v0.9.0-rc1 · 15.42 MiB</div>
+            <div class="rel-spec"><span>Requirement</span>Android 10+ · arm64-v8a</div>
+            <div class="rel-spec"><span>Page Alignment</span>16384 B ELF &amp; APK Verified</div>
+            <div class="rel-spec"><span>Write Permissions</span>0 (aapt2 Audited)</div>
+          </div>
+          <div class="rel-actions">
+            <a class="btn btn-live" href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases/download/v0.9.0-rc1/PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk">
+              <span class="zh">直接下载 APK (15.42 MiB)</span>
+              <span class="en">Direct Download APK</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1" target="_blank" rel="noopener">
+              <span class="zh">Release 详情</span>
+              <span class="en">Release Page</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/ANDROID_INSTALL_AND_VERIFY.md" target="_blank" rel="noopener">
+              <span class="zh">权限审计单</span>
+              <span class="en">Permission Audit</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- IPAD & IPHONE DEC 31 -->
+        <article class="rel-card soon">
+          <div>
+            <div class="rel-badge"><span class="rb-dot soon"></span><span class="zh">12 月 31 日正式上线 · 首批 50 席</span><span class="en">LAUNCHING DEC 31 · FIRST 50 SLOTS</span></div>
+            <h3>
+              <span class="zh">iPad &amp; iPhone TestFlight（Apple Universal Build 20）</span>
+              <span class="en">iPad &amp; iPhone TestFlight (Apple Universal Build 20)</span>
+            </h3>
+            <p>
+              <span class="zh">已完成 1:1 功能对齐与 <code>25/25</code> 自动化回归验收，将于 <strong>2026 年 12 月 31 日</strong> 正式上线 Apple TestFlight。欢迎提前在 X 评论或私信留下你的【主力相机 + iPad/iPhone 型号】锁定首批测试席位。</span>
+              <span class="en">Feature-complete at 1:1 parity and passing 25/25 XCTests. Apple TestFlight opens publicly on <strong>December 31, 2026</strong>. Reply or DM on X with your camera + iPad/iPhone model to reserve a slot.</span>
+            </p>
+          </div>
+          <div class="rel-specs">
+            <div class="rel-spec"><span>Launch Date</span>2026-12-31 (TestFlight)</div>
+            <div class="rel-spec"><span>iPad Support</span>M2–M5 Air/Pro (≥6GB · USB-C)</div>
+            <div class="rel-spec"><span>iPhone Support</span>15/16/17 Pro (Local NVMe)</div>
+            <div class="rel-spec"><span>Payload Size</span>11.99 MB .ipa · 5/2/1GB Guard</div>
+          </div>
+          <div class="rel-actions">
+            <a class="btn btn-amber" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/TESTFLIGHT_GUIDE.md" target="_blank" rel="noopener">
+              <span class="zh">查看 12 月 31 日内测准备指南</span>
+              <span class="en">Read Dec 31 TestFlight Guide</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/PRIVACY.md" target="_blank" rel="noopener">
+              <span class="zh">官方隐私政策</span>
+              <span class="en">Privacy Policy</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CORE UPGRADES -->
     <section class="block" id="highlights">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">01 / WHAT'S NEW IN v0.9.0-rc1 (2026-12-28)</div>
+          <div class="sec-kicker">01 / WHAT'S NEW IN v0.9.0-rc1</div>
           <h2>
             <span class="zh">针对真机摄影工作流的五项核心进化</span>
             <span class="en">Five Real-World Upgrades Engineered for Field Photographers</span>
           </h2>
         </div>
-        <div class="sec-note">iPadOS 27.3 · Android 10–17 · 100% Native Darkroom</div>
+        <div class="sec-note">iPadOS 17+ · iPhone Pro · Android 10–17</div>
       </div>
 
       <div class="bento">
@@ -878,6 +1149,7 @@
       </div>
     </section>
 
+    <!-- SECTION 2: VERIFIED BENCHMARKS -->
     <section class="block" id="benchmarks">
       <div class="sec-head">
         <div>
@@ -929,7 +1201,7 @@
 
         <div class="bench-item">
           <div class="bench-top">
-            <span class="bench-name"><span class="zh">Apple Universal 无损瘦身（面向 256GB 紧空间 iPhone）</span><span class="en">Apple Universal Payload (iPadOS + iPhone 15–17 Pro)</span></span>
+            <span class="bench-name"><span class="zh">Apple Universal 无损瘦身（12 月 31 日 TestFlight 上线）</span><span class="en">Apple Universal Payload (Launching Dec 31 on TestFlight)</span></span>
             <span class="bench-metric teal">11.99 MB .ipa</span>
           </div>
           <div class="bench-sub">-28.6% bundle reduction · 5GB / 2GB / 1GB storage circuit breaker · 25/25 XCTests pass</div>
@@ -947,6 +1219,7 @@
       </div>
     </section>
 
+    <!-- SECTION 3: INDEPENDENT ECOSYSTEM + CHECKSUM -->
     <section class="block" id="ecosystem">
       <div class="sec-head">
         <div>
@@ -963,19 +1236,19 @@
         <div class="eco-card">
           <div>
             <div class="eco-head"><span class="eco-title">PhotoCull GeRE</span><span class="eco-status">8/8 · 25/25</span></div>
-            <div class="eco-meta" style="margin:6px 0 8px">iPadOS · iPhone Pro · Android · v0.9.0-rc1</div>
+            <div class="eco-meta">Android Live Now · Apple Dec 31</div>
             <p class="eco-desc">
-              <span class="zh">独立移动暗房主线。共享安全 Rust 光学核 + 643×5 五语词库，TestFlight 首批 50 席与 Android 16KB 签名包公测中。</span>
-              <span class="en">Standalone mobile darkroom. Shared safe Rust core + 643×5 locales. 50 TestFlight slots + 16 KB aligned signed Android APK.</span>
+              <span class="zh">独立移动暗房主线。共享安全 Rust 光学核 + 643×5 五语词库，安卓签名包现已上线，iPad / iPhone TestFlight 12 月 31 日上线。</span>
+              <span class="en">Standalone mobile darkroom. Safe Rust core + 643×5 locales. Android beta live now; iPad &amp; iPhone TestFlight opens Dec 31.</span>
             </p>
           </div>
-          <a class="eco-link" href="#beta"><span class="zh">→ 加入双端公测</span><span class="en">→ Join Public Beta</span></a>
+          <a class="eco-link" href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1" target="_blank" rel="noopener">→ Releases v0.9.0-rc1</a>
         </div>
 
         <div class="eco-card">
           <div>
             <div class="eco-head"><span class="eco-title">GeRE-Film 2.0</span><span class="eco-status">GPLv3 · RC=0</span></div>
-            <div class="eco-meta" style="margin:6px 0 8px">macOS Metal · Win11 CUDA · 2.0.0-beta</div>
+            <div class="eco-meta">macOS Metal · Win11 CUDA · 2.0.0-beta</div>
             <p class="eco-desc">
               <span class="zh">独立自启动物理光谱胶片暗房（致谢 <code>spektrafilm</code>），13 种真实毫米画幅 + 1:1 白灯箱选印，与私有主程序 100% 物理隔离。</span>
               <span class="en">Standalone open-source spectral film lab (built upon <code>spektrafilm</code>). 13 physical film formats + 1:1 light-table picking. Strictly isolated.</span>
@@ -987,7 +1260,7 @@
         <div class="eco-card">
           <div>
             <div class="eco-head"><span class="eco-title">GeRE-Changelog</span><span class="eco-status">5 LANGS</span></div>
-            <div class="eco-meta" style="margin:6px 0 8px">M0 → M5 Ecosystem Chronicle</div>
+            <div class="eco-meta">M0 → M5 Ecosystem Chronicle</div>
             <p class="eco-desc">
               <span class="zh">GeRE 生态全节点演进档案（含 <code>GeRE-Studio</code> macOS/Win 桌面线及人像策划指导 <code>14/14</code> 单测记录）。</span>
               <span class="en">Public milestone chronicle across the GeRE family, including GeRE-Studio desktop lines and offline Portrait Guidance (14/14 unit tests).</span>
@@ -999,7 +1272,7 @@
         <div class="eco-card">
           <div>
             <div class="eco-head"><span class="eco-title">PhotoCullRE</span><span class="eco-status neutral">SCHEMA 2 SYNC</span></div>
-            <div class="eco-meta" style="margin:6px 0 8px">Independent Desktop Line (macOS / Win)</div>
+            <div class="eco-meta">Independent Desktop Line (macOS / Win)</div>
             <p class="eco-desc">
               <span class="zh">独立并行桌面选片与精修项目，不与 GeRE 合并代码仓；双方通过冻结 <code>Schema 2</code> 接力包与只读导出目录识别规则零串分互通。</span>
               <span class="en">Independent parallel desktop project (separate codebase). Interoperates cleanly via frozen Schema 2 handoff packets and read-only export recognition.</span>
@@ -1008,80 +1281,43 @@
           <a class="eco-link" href="https://github.com/Hastin-moe/Photo-cull-RE" target="_blank" rel="noopener">→ github.com/Hastin-moe/Photo-cull-RE</a>
         </div>
       </div>
-    </section>
 
-    <section class="block" id="beta">
-      <div class="sec-head">
+      <div class="checksum-strip">
         <div>
-          <div class="sec-kicker">04 / PUBLIC BETA ACCESS &amp; CHECKSUM AUDIT</div>
-          <h2>
-            <span class="zh">公测招募入口与公开验签指纹</span>
-            <span class="en">Public Beta Access &amp; Verifiable Release Checksums</span>
-          </h2>
-        </div>
-        <div class="sec-note">Zero Telemetry Server · Zero Middleman AI Markup</div>
-      </div>
-
-      <div class="beta-grid">
-        <div class="beta-box hl">
-          <div class="b-tag">HOW TO JOIN · v0.9.0-rc1</div>
-          <h3 style="margin:8px 0 4px;font-size:19px;">
-            <span class="zh">双端首批公测开放中（在 X 评论或私信回复即可上车）</span>
-            <span class="en">Open Public Beta — Reply or DM on X with Your Camera + Device</span>
+          <div class="b-tag green" style="margin-bottom:6px;">AUDITABLE RELEASE INTEGRITY</div>
+          <h3 style="margin:0 0 6px;font-size:17px;">
+            <span class="zh">Android 现已上线包公开验签指纹（零外部存储写权限）</span>
+            <span class="en">Verify Live Android Beta APK Integrity &amp; RSA-4096 Certificate</span>
           </h3>
-          <ul class="beta-list">
-            <li>
-              <strong>Apple TestFlight（<span class="zh">首批 50 席</span><span class="en">First 50 Slots</span>）</strong>：
-              <span class="zh">支持近 3 年 ≥6GB RAM 的 iPad Air/Pro（M2–M5，USB-C 外卡直筛）与 iPhone 15–17 Pro（纯本地闪存保护模式，<code>.ipa</code> 仅 <code>11.99 MB</code>）。</span>
-              <span class="en">Supports ≥6GB RAM iPad Air/Pro (M2–M5 USB-C direct card culling) &amp; iPhone 15–17 Pro (local NVMe mode, <code>11.99 MB</code> <code>.ipa</code>).</span>
-            </li>
-            <li>
-              <strong>Android <span class="zh">正式签名包</span><span class="en">Signed Release APK</span>（<code>15.42 MiB</code>）</strong>：
-              <span class="zh">支持 Android 10+ <code>arm64-v8a</code> 手机与平板，完整通过 <code>16 KB</code> 页边界对齐与 <code>aapt2</code> <strong>0 外部存储写权限</strong>审计。</span>
-              <span class="en">Android 10+ <code>arm64-v8a</code> phones &amp; tablets, 16 KB ELF/APK page-aligned, <code>aapt2</code>-audited with <strong>0</strong> external storage write permissions.</span>
-            </li>
-            <li>
-              <strong><span class="zh">透明计费与护卡红线</span><span class="en">Transparent AI &amp; Card Safety</span></strong>：
-              <span class="zh">本地初筛 100% 离线免费；可选 AI 细评仅直连 4 家官方接口（自备 Key，0 抽成）；相机 <code>DCIM</code> 存储卡全程 0 字节写入。</span>
-              <span class="en">Offline optical culling is 100% free. Optional AI critique uses your own official API keys directly (0% markup). Camera <code>DCIM</code> cards stay 100% read-only.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="beta-box">
-          <div class="b-tag green">AUDITABLE ANDROID RELEASE INTEGRITY</div>
-          <h3 style="margin:8px 0 4px;font-size:19px;">
-            <span class="zh">每枚 Android 安装包均可独立核验 SHA-256 与签名公钥</span>
-            <span class="en">Verify APK Integrity &amp; RSA-4096 Signing Certificate</span>
-          </h3>
-          <div class="checksum-box" id="checksum-text">
-            <div><strong>FILE</strong>: PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk (15.42 MiB)</div>
-            <div><strong>SHA-256</strong>: 65841c6994f8bed7c4afcd12e4fb22dcb09cb7932b0ba5428c68cf6fcd01c58a</div>
-            <div><strong>CERT SHA-256</strong>: 7F:66:6C:E6:B9:2A:2D:FB:03:2B:DC:28:B0:68:AD:CD:97:3A:B1:7D:87:09:89:AC:28:4C:7E:34:33:CB:CD:7A</div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;">
-            <button class="copy-btn" style="margin-top:0;" id="copy-sha-btn" onclick="copyChecksum()">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <button class="copy-btn" id="copy-sha-btn" onclick="copyChecksum()">
               <span class="zh">复制 APK SHA-256 校验码</span>
               <span class="en">Copy APK SHA-256 Digest</span>
             </button>
-            <a class="copy-btn" style="margin-top:0;text-decoration:none;" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/ANDROID_INSTALL_AND_VERIFY.md" target="_blank" rel="noopener">
+            <a class="copy-btn" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/ANDROID_INSTALL_AND_VERIFY.md" target="_blank" rel="noopener">
               <span class="zh">权限审计单</span><span class="en">Permission Audit</span>
             </a>
-            <a class="copy-btn" style="margin-top:0;text-decoration:none;" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/PRIVACY.md" target="_blank" rel="noopener">
+            <a class="copy-btn" href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/PRIVACY.md" target="_blank" rel="noopener">
               <span class="zh">隐私政策</span><span class="en">Privacy Policy</span>
             </a>
           </div>
         </div>
+        <div class="checksum-box">
+          <div><strong>FILE</strong>: PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk (15.42 MiB)</div>
+          <div><strong>SHA-256</strong>: 65841c6994f8bed7c4afcd12e4fb22dcb09cb7932b0ba5428c68cf6fcd01c58a</div>
+          <div><strong>CERT SHA-256</strong>: 7F:66:6C:E6:B9:2A:2D:FB:03:2B:DC:28:B0:68:AD:CD:97:3A:B1:7D:87:09:89:AC:28:4C:7E:34:33:CB:CD:7A</div>
+        </div>
       </div>
     </section>
 
+    <!-- SECTION 4: HIGH-RES 16:9 X MEDIA CARDS GALLERY -->
     <section class="block" id="gallery">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">05 / HIGH-RESOLUTION 16:9 VISUAL SUMMARY CARDS</div>
+          <div class="sec-kicker">04 / HIGH-RESOLUTION 16:9 X (TWITTER) MEDIA CARDS</div>
           <h2>
-            <span class="zh">四联 16:9 暗房技术宣传卡（支持点击下载高清原图）</span>
-            <span class="en">Four 16:9 Visual Summary Cards (Click to Open or Download HD PNG)</span>
+            <span class="zh">全新重做四联 16:9 宣传卡（含安卓现已上线 · 苹果 12 月 31 日排期）</span>
+            <span class="en">Redesigned 16:9 X Media Cards (Android Live Now · Apple Dec 31)</span>
           </h2>
         </div>
         <div class="sec-note">3200 × 1800 px (2× Retina) · Pure CIE L* Darkroom</div>
@@ -1090,12 +1326,12 @@
       <div class="gallery-grid">
         <div class="gallery-card">
           <div class="gallery-bar">
-            <span>01 / LAUNCH OVERVIEW</span>
+            <span>01 / LAUNCH &amp; SCHEDULE (ANDROID LIVE · APPLE DEC 31)</span>
             <a class="zh" href="./cards/X-20261228-01-Launch-zh.png" download>下载高清 PNG</a>
             <a class="en" href="./cards/X-20261228-01-Launch-en.png" download>Download PNG</a>
           </div>
-          <img class="zh" src="./cards/X-20261228-01-Launch-zh.png" alt="PhotoCull GeRE v0.9.0-rc1 Launch Card (ZH)" loading="lazy" />
-          <img class="en" src="./cards/X-20261228-01-Launch-en.png" alt="PhotoCull GeRE v0.9.0-rc1 Launch Card (EN)" loading="lazy" />
+          <img class="zh" src="./cards/X-20261228-01-Launch-zh.png" alt="PhotoCull GeRE Launch Card (ZH)" loading="lazy" />
+          <img class="en" src="./cards/X-20261228-01-Launch-en.png" alt="PhotoCull GeRE Launch Card (EN)" loading="lazy" />
         </div>
 
         <div class="gallery-card">
@@ -1104,8 +1340,8 @@
             <a class="zh" href="./cards/X-20261228-02-Workflow-zh.png" download>下载高清 PNG</a>
             <a class="en" href="./cards/X-20261228-02-Workflow-en.png" download>Download PNG</a>
           </div>
-          <img class="zh" src="./cards/X-20261228-02-Workflow-zh.png" alt="PhotoCull GeRE New Workflow Card (ZH)" loading="lazy" />
-          <img class="en" src="./cards/X-20261228-02-Workflow-en.png" alt="PhotoCull GeRE New Workflow Card (EN)" loading="lazy" />
+          <img class="zh" src="./cards/X-20261228-02-Workflow-zh.png" alt="PhotoCull GeRE Workflow Card (ZH)" loading="lazy" />
+          <img class="en" src="./cards/X-20261228-02-Workflow-en.png" alt="PhotoCull GeRE Workflow Card (EN)" loading="lazy" />
         </div>
 
         <div class="gallery-card">
@@ -1131,22 +1367,240 @@
     </section>
 
     <footer>
-      <span>PhotoCull GeRE v0.9.0-rc1 · GeRE-Film 2.0-beta (GPL-3.0-or-later, built upon spektrafilm)</span>
+      <span>PhotoCull GeRE v0.9.0-rc1 · Android Beta Live Now · iPad &amp; iPhone TestFlight Dec 31</span>
       <span>
         <a href="https://github.com/Hastin-moe/PhotoCull-GeRE" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">GitHub</a> ·
-        <a href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">Privacy Policy</a> ·
-        <a href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/TESTFLIGHT_GUIDE.md" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">TestFlight</a> ·
-        Verified 2026-12-28
+        <a href="https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">Android APK</a> ·
+        <a href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/TESTFLIGHT_GUIDE.md" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">TestFlight (Dec 31)</a> ·
+        <a href="https://github.com/Hastin-moe/PhotoCull-GeRE/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--fg-1);text-decoration:none;">Privacy Policy</a>
       </span>
     </footer>
   </main>
+
+  <!-- EXACT 1600x900 EXPORT TEMPLATES (?card=1..4&lang=zh|en) -->
+  <div id="card-export-stage">
+    <!-- CARD 1: HERO LAUNCH + DUAL-PLATFORM ROLLOUT -->
+    <div class="x-export-wrap" data-card="1">
+      <div class="x-stage">
+        <div class="xs-top">
+          <span>PHOTOCULL GeRE v0.9.0-rc1 · PUBLIC BETA</span>
+          <span class="right">ANDROID LIVE NOW · APPLE TESTFLIGHT DEC 31</span>
+        </div>
+        <div class="xs-body">
+          <div class="c1-grid">
+            <div>
+              <h2 class="c1-title">
+                <span class="zh">相机卡直插手机平板<br /><span style="color:var(--amber)">零写卡</span>秒筛 61MP 原片</span>
+                <span class="en">Read-Only Mobile Darkroom.<br />Cull <span style="color:var(--amber)">61MP RAWs</span> Off Any Card.</span>
+              </h2>
+              <p class="c1-sub">
+                <span class="zh">零 mmap 安全 Rust 光学核横跨双端 · 内置相机实拍 Exif 准入守卫、5 档场景张数与跨项目导出目录重评价。</span>
+                <span class="en">Zero-mmap safe Rust optical core across mobile — with Camera EXIF Guard, 5-mode scene picking &amp; cross-project Export Evaluation Mode.</span>
+              </p>
+              <div class="c1-kpis">
+                <div class="c1-kpi"><div class="n">0 Byte</div><div class="t"><span class="zh">DCIM 卡写入</span><span class="en">DCIM Writes</span></div></div>
+                <div class="c1-kpi"><div class="n green">-57%</div><div class="t"><span class="zh">61MP 峰值削峰</span><span class="en">61MP Peak</span></div></div>
+                <div class="c1-kpi"><div class="n teal">15.42M</div><div class="t"><span class="zh">16KB 签名包</span><span class="en">16KB APK</span></div></div>
+                <div class="c1-kpi"><div class="n">191 ms</div><div class="t"><span class="zh">安卓冷启动</span><span class="en">Cold Boot</span></div></div>
+              </div>
+            </div>
+            <div class="c1-right">
+              <div class="c1-plat-card live">
+                <div class="c1-p-badge">● <span class="zh">现已上线 · 立即下载</span><span class="en">LIVE NOW · AVAILABLE TODAY</span></div>
+                <div class="c1-p-title"><span class="zh">Android 正式签名测试版</span><span class="en">Android Signed Beta APK</span></div>
+                <p class="c1-p-desc">
+                  <span class="zh">GitHub Releases 直发 · 15.42 MiB · 16 KB 页对齐<br />0 外部存储写权限 · 小米 14 Ultra 实测 Java 堆 8.11 MiB</span>
+                  <span class="en">Direct GitHub Release · 15.42 MiB · 16 KB Page Aligned<br />0 Storage Write Perms · 8.11 MiB Java Heap on 8G3</span>
+                </p>
+              </div>
+              <div class="c1-plat-card soon">
+                <div class="c1-p-badge">◆ <span class="zh">12 月 31 日正式上线 · 首批 50 席</span><span class="en">LAUNCHING DEC 31 · FIRST 50 SLOTS</span></div>
+                <div class="c1-p-title"><span class="zh">iPad &amp; iPhone TestFlight</span><span class="en">iPad &amp; iPhone TestFlight</span></div>
+                <p class="c1-p-desc">
+                  <span class="zh">iPad Air/Pro (M2–M5) USB-C 读卡直筛 + 1:1 眼部切片<br />iPhone 15–17 Pro 本地闪存模式 (11.99 MB .ipa · 25/25 通过)</span>
+                  <span class="en">iPad Air/Pro (M2–M5) USB-C Card Culling + 1:1 Eye Slice<br />iPhone 15–17 Pro Local NVMe Mode (11.99 MB .ipa · 25/25 Pass)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="xs-foot">
+          <span>https://hastin-moe.github.io/PhotoCull-GeRE/ · APK SHA-256: 65841c69...</span>
+          <span>643 × 5 LOCALES · CIE L* PURE DARKROOM · ZERO ANIME</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: WORKFLOW UPGRADES -->
+    <div class="x-export-wrap" data-card="2">
+      <div class="x-stage">
+        <div class="xs-top">
+          <span>FIELD WORKFLOW UPGRADES · v0.9.0-rc1</span>
+          <span class="right">EXIF GUARD · RE-EVALUATION · 5-MODE PICKING</span>
+        </div>
+        <div class="xs-body">
+          <h2 class="c2-title">
+            <span class="zh">只筛真相机实拍，已导出成片直入跨项目重评价暗房</span>
+            <span class="en">Pure Camera Culling In. Cross-Project Export Re-Evaluation Ready.</span>
+          </h2>
+          <div class="c2-cols">
+            <div class="c2-col hl">
+              <div>
+                <div class="num">01 / PROVENANCE GUARD</div>
+                <h4><span class="zh">相机 / 手机完整 Exif 准入</span><span class="en">Camera &amp; Phone EXIF Guard</span></h4>
+                <p><span class="zh">自动屏蔽截屏、压缩表情包、AI 插画及已导出成片目录，还给摄影师一块零杂质的暗房灯箱。</span><span class="en">Filters screenshots, compressed chat images, AI art, and exported folders out of raw culling automatically.</span></p>
+              </div>
+              <div class="c2-chip">
+                ✓ RAW (ARW/CR3/NEF/RAF/DNG)<br />
+                ✓ Manual Lens FNumber=0<br />
+                ✓ Original Phone Exif Retained
+              </div>
+            </div>
+            <div class="c2-col">
+              <div>
+                <div class="num" style="color:var(--teal)">02 / EVALUATION MODE</div>
+                <h4><span class="zh">已导出目录 · 零淘汰重评</span><span class="en">Exported Dir Re-Evaluation</span></h4>
+                <p><span class="zh">首页一级入口统一归集 <strong>GeRE</strong> 与 <strong>PhotoCullRE</strong> 历史导出目录，随时换 4 家官方 AI 模型或改拍摄期待词重评。</span><span class="en">Unifies exported folders from both GeRE and PhotoCullRE. 100% retained with zero elimination; refreshes reports in-place.</span></p>
+              </div>
+              <div class="c2-chip">
+                ✓ GeRE export-report.csv / html<br />
+                ✓ PhotoCullRE export / quick / xmp<br />
+                ✓ Non-Destructive Report Refresh
+              </div>
+            </div>
+            <div class="c2-col">
+              <div>
+                <div class="num" style="color:var(--green)">03 / SCENE PICKING + DECODER</div>
+                <h4><span class="zh">5 档场景张数 + 全格式硬解</span><span class="en">5 Scene Modes + HW Decoder</span></h4>
+                <p><span class="zh">Android 落地 Darkroom × Photomator 暗房交互，<code>ImageDecoder</code> 16 行条带直通 Rust 核，PNG/HEIC/WebP 全打通。</span><span class="en">Refactored Android darkroom UI + sRGB strip ImageDecoder bridge into Rust for seamless PNG/HEIC/WebP scoring.</span></p>
+              </div>
+              <div class="c2-chip">
+                ✓ 9 Grid · Travel 10–21 Auto<br />
+                ✓ Feature 30 · Custom (3·6·9·18·24)<br />
+                ✓ Review All (No Cap)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="xs-foot">
+          <span>Android Beta Live Now · iPad &amp; iPhone TestFlight Launching Dec 31</span>
+          <span>4 Official BYOK VLM APIs + Independent Weekly Ledger</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: BENCHMARKS -->
+    <div class="x-export-wrap" data-card="3">
+      <div class="x-stage">
+        <div class="xs-top">
+          <span>VERIFIED MOBILE PERFORMANCE &amp; MEMORY HARDENING</span>
+          <span class="right">8GB RAM SAFE · ZERO JETSAM / OOM</span>
+        </div>
+        <div class="xs-body">
+          <h2 class="c2-title">
+            <span class="zh">8GB 移动设备实测削峰：不降验焦精度，把每一 MB 算进流水线</span>
+            <span class="en">Hardened for 8GB Mobile Silicon Without Lowering Focus Resolution</span>
+          </h2>
+          <div class="c3-rows">
+            <div class="c3-box">
+              <div class="c3-head">
+                <span class="k"><span class="zh">61MP 竖拍单核峰值削减 (Wave R1)</span><span class="en">61MP Portrait Peak Reduction</span></span>
+                <span class="v">-57%</span>
+              </div>
+              <div class="c3-desc">Baseline 100% → 43% RAM · 16-row ring INTER_AREA · 0-byte diff</div>
+              <div class="c3-bar"><div class="c3-fill" style="width:57%"></div></div>
+            </div>
+            <div class="c3-box">
+              <div class="c3-head">
+                <span class="k"><span class="zh">300 张收尾跨桥 JSON 缩减 (prev_sim)</span><span class="en">Batch Finalize FFI JSON Cut</span></span>
+                <span class="v green">-98.04%</span>
+              </div>
+              <div class="c3-desc">4,670 KB → 91.5 KB · 32.9× faster (2.8 ms) · 300/300 exact match</div>
+              <div class="c3-bar"><div class="c3-fill green" style="width:98%"></div></div>
+            </div>
+            <div class="c3-box">
+              <div class="c3-head">
+                <span class="k"><span class="zh">M4 iPad 导出 120×45MP + 报告</span><span class="en">M4 iPad 120×45MP Export</span></span>
+                <span class="v teal">4.06 s</span>
+              </div>
+              <div class="c3-desc">5.37 gigapixels streamed · RAM delta only +14.8 MB · 347 MB/s bus</div>
+              <div class="c3-bar"><div class="c3-fill teal" style="width:88%"></div></div>
+            </div>
+            <div class="c3-box">
+              <div class="c3-head">
+                <span class="k"><span class="zh">小米 14 Ultra ART 堆余量 (实占 8.11 MiB)</span><span class="en">Xiaomi 14 Ultra ART Heap Headroom</span></span>
+                <span class="v">96.8% Free</span>
+              </div>
+              <div class="c3-desc">8.11 / 256 MiB ART cap · SQLite WAL 0.013 ms · Cold start 191 ms</div>
+              <div class="c3-bar"><div class="c3-fill" style="width:96.8%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="xs-foot">
+          <span>PhotoCullGeRE Gates: 8/8 + 25/25 Apple XCTests + Rust Cargo Test RC=0</span>
+          <span>https://hastin-moe.github.io/PhotoCull-GeRE/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: PARALLEL ECOSYSTEM + SCHEDULE -->
+    <div class="x-export-wrap" data-card="4">
+      <div class="x-stage">
+        <div class="xs-top">
+          <span>PARALLEL ECOSYSTEM · SCHEMA 2 HANDOFF &amp; OPEN-SOURCE FILM LAB</span>
+          <span class="right">ANDROID LIVE NOW · APPLE TESTFLIGHT DEC 31</span>
+        </div>
+        <div class="xs-body">
+          <h2 class="c2-title">
+            <span class="zh">独立并行架构：移动暗房、桌面接力与 GPLv3 开源胶片暗房</span>
+            <span class="en">Clean Boundaries: Mobile Darkroom, Schema 2 Handoff &amp; Open-Source Film Lab</span>
+          </h2>
+          <div class="c4-grid">
+            <div class="c4-panel amber">
+              <div>
+                <div class="b-tag">MOBILE DARKROOM · PROPRIETARY PUBLIC BETA</div>
+                <h4>PhotoCull GeRE v0.9.0-rc1</h4>
+                <ul class="c4-list">
+                  <li><span class="zh"><strong>Android 测试版现已上线</strong>（15.42 MiB 16KB 正式签名 APK，GitHub 直接下载）</span><span class="en"><strong>Android Beta LIVE NOW</strong> (15.42 MiB 16KB signed APK on GitHub Releases)</span></li>
+                  <li><span class="zh"><strong>iPad &amp; iPhone TestFlight 12 月 31 日上线</strong>（Apple Universal，首批 50 席）</span><span class="en"><strong>iPad &amp; iPhone TestFlight launches Dec 31</strong> (Apple Universal, first 50 slots)</span></li>
+                  <li><span class="zh">与独立桌面项目 <strong>PhotoCullRE</strong> 架构分立不合并，靠 <code>Schema 2</code> 接力包零串分互通</span><span class="en">Separate from desktop <strong>PhotoCullRE</strong>; zero-collision handoff via frozen Schema 2 contracts</span></li>
+                  <li><span class="zh">「评价模式」单向只读兼容 GeRE 与 PhotoCullRE 全部历史导出目录</span><span class="en">Evaluation Mode reads exported folders from both GeRE &amp; PhotoCullRE cleanly</span></li>
+                </ul>
+              </div>
+              <div class="c2-chip">8/8 Cross-Platform Gates · 25/25 Apple XCTests · 0 Write Permissions</div>
+            </div>
+
+            <div class="c4-panel teal">
+              <div>
+                <div class="b-tag teal">DESKTOP SPECTRAL LAB · GPL-3.0-OR-LATER</div>
+                <h4>GeRE-Film 2.0-beta</h4>
+                <ul class="c4-list">
+                  <li><span class="zh">独立原生桌面应用（macOS Apple Silicon Metal + Win11 CUDA），100% GPLv3 物理隔离</span><span class="en">Standalone native desktop app (macOS Metal + Win11 CUDA), 100% isolated under GPLv3</span></li>
+                  <li><span class="zh">零重依赖冷启 <strong>49.3 ms（提速 200.8×）</strong>，macOS 独立包无损减重 <strong>68.0% 至 127.7 MB</strong></span><span class="en">Zero-heavy-import cold start in <strong>49.3 ms (200.8×)</strong>; macOS zip shrunk <strong>-68% to 127.7 MB</strong></span></li>
+                  <li><span class="zh">13 种真实毫米片基画幅（半格 / XPan / 645–617 / 4×5 / 8×10）+ 1:1 白灯箱红蜡笔选印</span><span class="en">13 physical film formats (Half-frame / XPan / 645–617 / 4×5 / 8×10) + 1:1 light-table picking</span></li>
+                  <li><span class="zh">致谢上游开源项目 <code>spektrafilm</code>（Andrea Volpato），完整随附 GPLv3 与光谱 CC BY-SA 许可</span><span class="en">Built upon open-source <code>spektrafilm</code> (Andrea Volpato) with full GPLv3 &amp; CC BY-SA attribution</span></li>
+                </ul>
+              </div>
+              <div class="c2-chip">12-Frame 6×6 3-Stage Tank Develop: 4.20 s · Automated Tests RC=0</div>
+            </div>
+          </div>
+        </div>
+        <div class="xs-foot">
+          <span>Android APK Live Now · Reply/DM Camera + iPad/iPhone for Dec 31 TestFlight</span>
+          <span>https://hastin-moe.github.io/PhotoCull-GeRE/</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     function setLang(lang) {
       document.documentElement.setAttribute("data-lang", lang);
       document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
-      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      const bz = document.getElementById("btn-zh");
+      const be = document.getElementById("btn-en");
+      if (bz) bz.classList.toggle("active", lang === "zh");
+      if (be) be.classList.toggle("active", lang === "en");
     }
 
     function copyChecksum() {
@@ -1163,7 +1617,7 @@
       }
     }
 
-    (function initLanguage() {
+    (function initPage() {
       const params = new URLSearchParams(window.location.search);
       const q = params.get("lang");
       if (q === "en" || q === "zh") {
@@ -1171,6 +1625,12 @@
       } else {
         const navLang = (navigator.language || "en").toLowerCase();
         setLang(navLang.startsWith("zh") ? "zh" : "en");
+      }
+      const card = params.get("card");
+      if (card) {
+        document.body.classList.add("card-only");
+        const target = document.querySelector(`.x-export-wrap[data-card="${card}"]`);
+        if (target) target.classList.add("active-export");
       }
     })();
   </script>
