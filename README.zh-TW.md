@@ -4,7 +4,7 @@
 
 **PhotoCull GeRE** 是面向攝影師外場快篩與高畫素多卡工作流的原生行動端暗房選片應用，支援 **iPadOS 17+ / iPhone 15–17 Pro（Apple Universal）** 與 **Android 10+（手機與平板 `arm64-v8a`）**。底層搭載跨端共享的**純安全 Rust 光學內核**，實現 **USB-C 讀卡機 `DCIM` 100% 物理唯讀保護**、`2400 px` 人眼/焦點精準驗焦、與桌面端 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) 零偏差的半分制評分、可選四源官方視覺大模型圖編細評，以及一鍵匯出 `cull-handoff.json` 帶回桌面無縫精修。
 
-> **公測上線狀態**：**Android 正式簽名測試版現已上線**（[立即下載 v0.9.0-rc1 APK](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.0-rc1)） · **iPad & iPhone TestFlight 將於 `2026-12-31` 正式上線**（首批 50 席）
+> **公測上線狀態**：**Android 正式簽名測試版現已上線**（[立即下載 v0.9.1-rc1 APK](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.1-rc1)） · **iPad & iPhone TestFlight 將於 `2026-12-31` 正式上線**（首批 50 席）
 
 - **雙語產品宣傳與實測看板首頁（GitHub Pages）**：[`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **隱私權政策（App Store / TestFlight 官方頁面）**：[PRIVACY.md](PRIVACY.md)
@@ -12,7 +12,7 @@
 - **Android 簽名版 APK 下載、零高危權限審計與 SHA-256 校驗**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)
 - **全生態里程碑編年史**：[`Hastin-moe/GeRE-Changelog`](https://github.com/Hastin-moe/GeRE-Changelog)
 
-## 核心特性（`v0.9.0-rc1` 公測首發版）
+## 核心特性（`v0.9.1-rc1` 公測首發版）
 
 1. **相機記憶卡（`DCIM`）100% 零寫入鐵律**：外接讀卡機全程唯讀 `pread`（禁用 `mmap`，拔卡不崩潰），絕不向記憶卡寫入任何位元組；機內相簿廢片經系統確認移入 **30 天「最近刪除 / 回收桶」**。
 2. **共享安全 Rust 光學核心與 `1:1` 眼部驗焦**：秒級提取主流 RAW 內嵌全尺寸預覽並自動修正直拍方向；iPadOS `LightTable Studio` 配備即時 **`1:1` 眼部光學切片窗**、貼邊**拇指半分棘輪快篩條**與妙控鍵盤快捷鍵。

@@ -1,6 +1,6 @@
 # Android 正式签名版 APK 安装、零高危权限审计与校验指南
 
-> **当前公测版本**：`PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk`（`versionCode = 10` · `15.42 MiB`）  
+> **当前公测版本**：`PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk`（`versionCode = 11` · `15.45 MiB`）  
 > **包名（Application ID）**：`io.github.hastinmoe.photocull.lite`  
 > **支持架构与系统**：`arm64-v8a` · `Android 10+ (API 29+)` · **完整通过 `16 KB` 页大小对齐**（全面兼容 Android 15 / 16 / 17 新一代旗舰手机与平板）
 
@@ -10,10 +10,10 @@
 
 为保障您后续公测与正式版可**直接覆盖安装升级（不丢失选片记录与本机 Keystore 加密密钥）**，所有官方 GitHub Release APK 均使用唯一隔离的 `RSA-4096` 正式发布密钥（APK Signature Scheme V2 + V3）签名。安装前可核对以下公开指纹：
 
-- **APK 文件名**：`PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk`
+- **APK 文件名**：`PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk`
 - **APK 文件 SHA-256**：
   ```text
-  65841c6994f8bed7c4afcd12e4fb22dcb09cb7932b0ba5428c68cf6fcd01c58a
+  bbbabfc282d9649f38d665cb8af965cb424952ca7edb88c8df058dcdf09d5729
   ```
 - **官方签名证书 SHA-256 指纹（`CN=PhotoCull GeRE Release, OU=Darkroom Mobile, O=Hastin, C=CN`）**：
   ```text
@@ -23,10 +23,10 @@
 ### 在电脑终端一键核验命令
 ```bash
 # 1. 核对安装包完整性
-shasum -a 256 PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk
+shasum -a 256 PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk
 
 # 2. 核对官方签名证书（如有 Android SDK build-tools）
-apksigner verify --print-certs PhotoCullGeRE-v0.9.0-rc1-arm64-release.apk
+apksigner verify --print-certs PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk
 ```
 
 ---
@@ -44,6 +44,7 @@ uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='
 uses-permission: name='android.permission.FOREGROUND_SERVICE'               # 2000 张外卡长批次扫描防后台冻结保活
 uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'
 uses-permission: name='android.permission.POST_NOTIFICATIONS'               # 后台扫描进度通知条
+uses-permission: name='android.permission.WAKE_LOCK'                        # 扫描与导出期间防息屏断流（30 分钟硬上限自动释放）
 ```
 
 - **外接 USB-C 读卡器如何实现零权限只读？** 通过 Android 标准 `Storage Access Framework (ACTION_OPEN_DOCUMENT_TREE)` 仅申请只读 URI 令牌，底层由安全 Rust 内核 `pread` 提取预览，物理阻断写卡。
