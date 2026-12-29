@@ -10,11 +10,11 @@
 - **隱私權政策（App Store / TestFlight 官方頁面）**：[PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight 內測加入指南（iPadOS & iPhone Pro）**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
 - **Android 簽名版 APK 下載、零高危權限審計與 SHA-256 校驗**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)
-- **全生態里程碑編年史**：[`Hastin-moe/GeRE-Changelog`](https://github.com/Hastin-moe/GeRE-Changelog)
+- **全生態唯讀總規劃、公開協定與編年史（`M0–M6`）**：[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) · [總更新日誌 (`CHANGELOG.md`)](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/changelog/CHANGELOG.md)
 
 ## 核心特性（`v0.9.1-rc1` 公測首發版）
 
 1. **相機記憶卡（`DCIM`）100% 零寫入鐵律**：外接讀卡機全程唯讀 `pread`（禁用 `mmap`，拔卡不崩潰），絕不向記憶卡寫入任何位元組；機內相簿廢片經系統確認移入 **30 天「最近刪除 / 回收桶」**。
 2. **共享安全 Rust 光學核心與 `1:1` 眼部驗焦**：秒級提取主流 RAW 內嵌全尺寸預覽並自動修正直拍方向；iPadOS `LightTable Studio` 配備即時 **`1:1` 眼部光學切片窗**、貼邊**拇指半分棘輪快篩條**與妙控鍵盤快捷鍵。
 3. **四源官方 AI 圖編細評（自備官方 Key · 零中間商抽成）**：僅直連 **Google Gemini / DeepSeek / Xiaomi MiMo / Qwen** 官方端點（Keychain / Keystore 硬體加密）；評前填寫主觀拍攝期待，提供 **5 檔場景篩選張數下拉**（`九宮格 9 / 旅行記錄 10–21 自適應 / 正片 30 / 自訂 3·6·9·18·24·任意 / 審查模式全量`）並嚴守寧缺毋濫（綜合 `≥ 5.5` 且契合 `≥ 4.0`）；內建相機/手機完整 Exif 准入守衛、首頁一級「評價模式 · 已匯出目錄」（支援 GeRE 與獨立專案 `PhotoCullRE` 匯出目錄零淘汰重評）、五語習慣幣種（含 `NT$` + `USD`）資費速覽與獨立匿名 API 記帳週表。
-4. **多場次 `0 RAW I/O` 合併、雙模式匯出與桌面接力**：A/B 雙卡秒級去重合併；**⚡ 快速匯出**建立 `日期_精選_張數` 系統相簿；**🗂 工作匯出**同步產出排名無損 `.jpg`、`export-report.html`、`export-report.csv` 與單包/分卡 `cull-handoff.json`，無縫銜接桌面 `Photo-cull-RE` 與獨立開源光譜膠片暗房 [`GeRE-Film 2.0`](https://github.com/Hastin-moe/GeRE-Film)。
+4. **多場次 `0 RAW I/O` 合併、雙模式匯出與桌面接力**：A/B 雙卡秒級去重合併；**⚡ 快速匯出**建立 `日期_精選_張數` 系統相簿；**🗂 工作匯出**同步產出排名無損 `.jpg`、`export-report.html`、`export-report.csv` 與單包/分卡 `cull-handoff.json`，單向接力至桌面 [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE) 或 [`PhotoCullGeRE Studio`](https://github.com/Hastin-moe/PhotoCullGeRE-Studio)，並可移交獨立開源光譜膠片暗房 **`GeRE-Film 2.0`** *(GPLv3 · 待雙端驗收後公開，詳見 [PhotoCull-Roadmap](https://github.com/Hastin-moe/PhotoCull-Roadmap))* 沖印。

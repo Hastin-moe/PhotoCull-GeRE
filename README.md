@@ -12,7 +12,7 @@
 - **隐私政策（App Store / TestFlight 官方页面）**：[PRIVACY.md](PRIVACY.md)
 - **Apple TestFlight 内测加入指南（iPadOS & iPhone Pro）**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
 - **Android 签名版 APK 下载、零高危权限审计与 SHA-256 校验**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)
-- **全生态里程碑编年史**：[`Hastin-moe/GeRE-Changelog`](https://github.com/Hastin-moe/GeRE-Changelog)
+- **全生态只读总规划、公开协议与编年史（`M0–M6`）**：[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) · [总更新日志 (`CHANGELOG.md`)](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/changelog/CHANGELOG.md)
 
 ---
 
@@ -31,7 +31,7 @@
 4. **多场次 `0 RAW I/O` 合并、双模式导出与桌面接力**：
    - **多卡秒级合并**：A/B 双卡或多机位场次基于 64 位位置无关 `content_id` 秒级去重融合，无需重读原卡；
    - **⚡ 快速导出**：一键在系统相册自动创建 `【日期】+【精选】+【张数】` 专属专辑，或经 8 渠道二级分享直发微信/小红书/抖音/Instagram/TikTok/AirDrop；
-   - **🗂 工作导出与桌面接力**：向「文件」App 或指定目录（严禁写回相机卡）同步输出排名无损 `.jpg`、离线暗房图文报告 `export-report.html`、Excel 评分表 `export-report.csv` 与 `cull-handoff.json`，回到桌面 **Photo-cull-RE** 一对一承接全部星级与人工打分，亦可将精选卷移交独立开源光谱胶片暗房 [**GeRE-Film 2.0**](https://github.com/Hastin-moe/GeRE-Film) 冲印。
+   - **🗂 工作导出与桌面接力**：向「文件」App 或指定目录（严禁写回相机卡）同步输出排名无损 `.jpg`、离线暗房图文报告 `export-report.html`、Excel 评分表 `export-report.csv` 与 `cull-handoff.json`，单向接力至桌面低功耗 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) 或高功耗 [**PhotoCullGeRE Studio**](https://github.com/Hastin-moe/PhotoCullGeRE-Studio) 一对一承接全部星级与人工打分，亦可将精选卷移交独立开源光谱胶片暗房 **`GeRE-Film 2.0`** *(GPLv3 · 待双端验收后公开，详见 [PhotoCull-Roadmap](https://github.com/Hastin-moe/PhotoCull-Roadmap))* 冲印。
 
 ---
 
@@ -45,4 +45,4 @@
 
 ## 许可证与版权说明
 
-本仓库仅作为公开产品文档、隐私政策与公测安装包发布门户（文档采用 CC BY 4.0）。PhotoCull GeRE 客户端软件为专有软件（Copyright © 2026 Hastin-moe）；独立桌面物理光谱胶片暗房 [`GeRE-Film`](https://github.com/Hastin-moe/GeRE-Film) 以 `GPL-3.0-or-later` 完全独立开源发布，二者进程与源码严格物理隔离。
+本仓库仅作为公开产品文档、隐私政策与公测安装包发布门户（文档采用 CC BY 4.0）。PhotoCull GeRE 客户端软件为专有软件（Copyright © 2026 Hastin-moe）；独立桌面物理光谱胶片暗房 **`GeRE-Film`** *(待验收后公开)* 以 `GPL-3.0-or-later` 完全独立开源发布，二者进程与源码严格物理隔离（详见 [PhotoCull-Roadmap / LICENSE.md](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/LICENSE.md)）。
