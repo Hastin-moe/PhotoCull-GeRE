@@ -6,7 +6,7 @@
 
 共通の**メモリ安全 Rust 光学コア**を搭載し、**USB-C カードリーダーの `DCIM` 100% 読み取り専用保護**、`2400 px` 瞳・ピント精度検査、デスクトップ版 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) と完全一致する 0.5 点刻みスコア、4 大公式視覚 AI による編集者レベルの講評、そして `cull-handoff.json` によるデスクトップ引き継ぎを実現します。
 
-> **パブリックベータ配信状況**：**Android 署名済みベータ APK 配信開始**（[v0.9.1-rc1 をダウンロード](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.1-rc1)） · **iPad / iPhone TestFlight は `2026-12-31` 公開予定**（初回 50 枠）
+> **パブリックベータ配信状況**：**Android 署名済みベータ APK 配信開始**（[v0.9.2 をダウンロード](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.2)） · **iPad / iPhone TestFlight は `2026-12-31` 公開予定**（初回 50 枠）
 
 - **公式ランディングページ＆実測ボード（GitHub Pages）**：[`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
 - **プライバシーポリシー（App Store / TestFlight 公式 URL）**：[PRIVACY.md](PRIVACY.md)
@@ -14,7 +14,7 @@
 - **Android 署名済み APK 導入・権限監査・SHA-256 検証**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)
 - **エコシステム公式ロードマップ・公開プロトコル＆編年史（`M0–M6`）**：[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) · [総合更新履歴 (`CHANGELOG.md`)](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/changelog/CHANGELOG.md)
 
-## 主な特徴（`v0.9.1-rc1` パブリックベータ）
+## 主な特徴（`v0.9.2` パブリックベータ）
 
 1. **カメラカード（`DCIM`）への書き込みゼロ保証**：外部カードは `pread` のみで読み取り（`mmap` 不使用・抜き差しクラッシュ防止）、カードへ 1 バイトも書き込みません。端末内アルバムの不採用写真は OS 標準確認後に **30 日間復元可能な「最近削除した項目 / ゴミ箱」** へ移動します。
 2. **共通 Rust 光学コア＆リアルタイム `1:1` 瞳スライス**：主要メーカー RAW の埋め込みプレビューを高速抽出し縦位置 EXIF を無劣化補正。iPadOS `LightTable Studio` では **`1:1` 瞳光学スライス**・親指ラチェットダイヤル・Magic Keyboard ショートカットを備えます。

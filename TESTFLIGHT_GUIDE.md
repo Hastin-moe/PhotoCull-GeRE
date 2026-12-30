@@ -1,7 +1,7 @@
 # Apple TestFlight 公测加入与使用指南（iPadOS 17+ & iPhone Pro）
 
-> **当前公测版本**：`PhotoCull GeRE v0.9.0-rc1 (Build 20)`  
-> **预计上线时间**：**`2026 年 12 月 31 日`** 正式开启 Apple TestFlight 公测（Android 正式签名测试版现已在 [Releases](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.1-rc1) 上线）  
+> **当前公测版本**：`PhotoCull GeRE v0.9.1 (Build 21)`  
+> **预计上线时间**：**`2026 年 12 月 31 日`** 正式开启 Apple TestFlight 公测（Android `v0.9.2` 正式签名测试版现已在 [Releases](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.2) 上线）  
 > **首批开放名额**：`50` 席外部摄影师内测名额（按机型覆盖优先确认）
 
 ---

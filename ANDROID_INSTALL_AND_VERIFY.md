@@ -1,8 +1,8 @@
 # Android 正式签名版 APK 安装、零高危权限审计与校验指南
 
-> **当前公测版本**：`PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk`（`versionCode = 11` · `15.45 MiB`）  
+> **当前公测版本**：`PhotoCullGeRE-v0.9.2-arm64-release.apk`（`versionCode = 12` · `compileSdk / targetSdk = 35` · `41.69 MiB`，内置离线 Bundled ML Kit 人脸/文字视觉模型与 Rust `strict_v2.1` 严选引擎）  
 > **包名（Application ID）**：`io.github.hastinmoe.photocull.lite`  
-> **支持架构与系统**：`arm64-v8a` · `Android 10+ (API 29+)` · **完整通过 `16 KB` 页大小对齐**（全面兼容 Android 15 / 16 / 17 新一代旗舰手机与平板）
+> **支持架构与系统**：`arm64-v8a` · `Android 10+ (API 29–35+)` · **全包 `4/4` 原生 `.so` 库完整通过 `16 KB` ZIP 与 ELF `0x4000` 页大小对齐**（全面兼容 Android 15 / 16 / 17 新一代旗舰手机、大折叠屏与平板）
 
 ---
 
@@ -10,10 +10,10 @@
 
 为保障您后续公测与正式版可**直接覆盖安装升级（不丢失选片记录与本机 Keystore 加密密钥）**，所有官方 GitHub Release APK 均使用唯一隔离的 `RSA-4096` 正式发布密钥（APK Signature Scheme V2 + V3）签名。安装前可核对以下公开指纹：
 
-- **APK 文件名**：`PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk`
+- **APK 文件名**：`PhotoCullGeRE-v0.9.2-arm64-release.apk`
 - **APK 文件 SHA-256**：
   ```text
-  bbbabfc282d9649f38d665cb8af965cb424952ca7edb88c8df058dcdf09d5729
+  451725a16acbee7fd4213c6f0f2b6c73264ef2eb77f2ce58900785ad87403a29
   ```
 - **官方签名证书 SHA-256 指纹（`CN=PhotoCull GeRE Release, OU=Darkroom Mobile, O=Hastin, C=CN`）**：
   ```text
@@ -23,10 +23,10 @@
 ### 在电脑终端一键核验命令
 ```bash
 # 1. 核对安装包完整性
-shasum -a 256 PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk
+shasum -a 256 PhotoCullGeRE-v0.9.2-arm64-release.apk
 
 # 2. 核对官方签名证书（如有 Android SDK build-tools）
-apksigner verify --print-certs PhotoCullGeRE-v0.9.1-rc1-arm64-release.apk
+apksigner verify --print-certs PhotoCullGeRE-v0.9.2-arm64-release.apk
 ```
 
 ---
