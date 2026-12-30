@@ -1,6 +1,6 @@
 # Android 正式签名版 APK 安装、零高危权限审计与校验指南
 
-> **当前公测版本**：`PhotoCullGeRE-v0.9.2-arm64-release.apk`（`versionCode = 12` · `compileSdk / targetSdk = 35` · `41.69 MiB`，内置离线 Bundled ML Kit 人脸/文字视觉模型与 Rust `strict_v2.1` 严选引擎）  
+> **当前公测版本**：`PhotoCullGeRE-v0.9.2-arm64-release.apk`（`versionCode = 12` · `compileSdk / targetSdk = 35` · `41.71 MiB`，内置离线 Bundled ML Kit 人脸/文字视觉模型与 Rust `strict_v2.1` 严选引擎）  
 > **包名（Application ID）**：`io.github.hastinmoe.photocull.lite`  
 > **支持架构与系统**：`arm64-v8a` · `Android 10+ (API 29–35+)` · **全包 `4/4` 原生 `.so` 库完整通过 `16 KB` ZIP 与 ELF `0x4000` 页大小对齐**（全面兼容 Android 15 / 16 / 17 新一代旗舰手机、大折叠屏与平板）
 
@@ -13,7 +13,7 @@
 - **APK 文件名**：`PhotoCullGeRE-v0.9.2-arm64-release.apk`
 - **APK 文件 SHA-256**：
   ```text
-  451725a16acbee7fd4213c6f0f2b6c73264ef2eb77f2ce58900785ad87403a29
+  1319335d8ca3888510a513eb9b866fe9a6c49320d2e423173320a404fab9f95a
   ```
 - **官方签名证书 SHA-256 指纹（`CN=PhotoCull GeRE Release, OU=Darkroom Mobile, O=Hastin, C=CN`）**：
   ```text
