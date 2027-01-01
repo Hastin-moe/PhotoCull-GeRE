@@ -2,21 +2,22 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md)
 
-**PhotoCull GeRE** は、ロケ現場での高速セレクトと高画素マルチカード運用向けに設計されたネイティブモバイル暗室セレクトアプリです。**iPadOS 17+ / iPhone 15–17 Pro（Apple Universal）** および **Android 10+（スマートフォン＆タブレット `arm64-v8a`）** に対応しています。
+**PhotoCull GeRE** は、ロケ現場での高速セレクトと高画素マルチカード運用向けに設計されたネイティブモバイル暗室セレクトアプリです。**iPadOS 17+ / iPhone 15–17 Pro（Apple Universal）** および **Android 10+（スマートフォン・折りたたみ端末・タブレット `arm64-v8a`）** に対応しています。
 
-共通の**メモリ安全 Rust 光学コア**を搭載し、**USB-C カードリーダーの `DCIM` 100% 読み取り専用保護**、`2400 px` 瞳・ピント精度検査、デスクトップ版 [**Photo-cull-RE**](https://github.com/Hastin-moe/Photo-cull-RE) と完全一致する 0.5 点刻みスコア、4 大公式視覚 AI による編集者レベルの講評、そして `cull-handoff.json` によるデスクトップ引き継ぎを実現します。
+共通の**メモリ安全 Rust `strict_v2` 光学エンジン**と 100% オフライン端末側ビジョン（Apple Vision ANE / Android オフライン同梱 ML Kit）を搭載し、**USB-C カードリーダーの `DCIM` 100% 読み取り専用保護**、`2400 px` 高感度粒子抑制ピント検査、**4 層スコア透明分解表示**、4 大公式視覚 AI による 5 軸講評、そして `SHA-256` べき等な `cull-handoff.json` による片方向デスクトップ引き継ぎを実現します。
 
-> **パブリックベータ配信状況**：**Android 署名済みベータ APK 配信開始**（[v0.9.2 をダウンロード](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.2)） · **iPad / iPhone TestFlight は `2026-12-31` 公開予定**（初回 50 枠）
+> **パブリックベータ配信状況（`2027-01-02` 最新更新）**：**Android `v0.9.2` 署名済みベータ APK 配信中**（[v0.9.2 をダウンロード](https://github.com/Hastin-moe/PhotoCull-GeRE/releases/tag/v0.9.2)） · **iPad / iPhone Universal `v0.9.2 (Build 22)` は共通 Rust コア統合・`34/34` テスト通過済み**（実機最終確認後に TestFlight 初回 50 枠を公開予定・[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)）
 
 - **公式ランディングページ＆実測ボード（GitHub Pages）**：[`https://hastin-moe.github.io/PhotoCull-GeRE/`](https://hastin-moe.github.io/PhotoCull-GeRE/)
-- **プライバシーポリシー（App Store / TestFlight 公式 URL）**：[PRIVACY.md](PRIVACY.md)
-- **Apple TestFlight ベータ参加ガイド**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
+- **公開技術アーキテクチャ＆ `v0.9.2` 解説**：[TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md)
 - **Android 署名済み APK 導入・権限監査・SHA-256 検証**：[ANDROID_INSTALL_AND_VERIFY.md](ANDROID_INSTALL_AND_VERIFY.md)
-- **エコシステム公式ロードマップ・公開プロトコル＆編年史（`M0–M6`）**：[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) · [総合更新履歴 (`CHANGELOG.md`)](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/changelog/CHANGELOG.md)
+- **Apple TestFlight ベータ参加ガイド**：[TESTFLIGHT_GUIDE.md](TESTFLIGHT_GUIDE.md)
+- **プライバシーポリシー（App Store / TestFlight 公式 URL）**：[PRIVACY.md](PRIVACY.md)
+- **エコシステム公式ロードマップ＆公開プロトコル**：[`Hastin-moe/PhotoCull-Roadmap`](https://github.com/Hastin-moe/PhotoCull-Roadmap) · [総合更新履歴 (`CHANGELOG.md`)](https://github.com/Hastin-moe/PhotoCull-Roadmap/blob/main/changelog/CHANGELOG.md)
 
-## 主な特徴（`v0.9.2` パブリックベータ）
+## 主な特徴（`v0.9.2` 両OS統合パブリックベータ）
 
 1. **カメラカード（`DCIM`）への書き込みゼロ保証**：外部カードは `pread` のみで読み取り（`mmap` 不使用・抜き差しクラッシュ防止）、カードへ 1 バイトも書き込みません。端末内アルバムの不採用写真は OS 標準確認後に **30 日間復元可能な「最近削除した項目 / ゴミ箱」** へ移動します。
-2. **共通 Rust 光学コア＆リアルタイム `1:1` 瞳スライス**：主要メーカー RAW の埋め込みプレビューを高速抽出し縦位置 EXIF を無劣化補正。iPadOS `LightTable Studio` では **`1:1` 瞳光学スライス**・親指ラチェットダイヤル・Magic Keyboard ショートカットを備えます。
-3. **4 大公式 AI 講評（ご自身の公式 API キー直結・仲介手数料ゼロ）**：**Gemini / DeepSeek / Xiaomi MiMo / Qwen** 公式 HTTPS エンドポイントにのみ直結（Keychain / Keystore 暗号化）。撮影意図を事前入力し、5 つのシーン別セレクトモード（`9枚グリッド / 旅行記録 10–21 自動 / 本編 30 / カスタム 3·6·9·18·24·任意 / 全数レビュー`）で妥協のない基準（総合 `≥ 5.5`・合致度 `≥ 4.0`）を堅持。カメラ/スマホ実写 EXIF ガード、GeRE・`PhotoCullRE` 書き出し済みフォルダの再講評モード、日本円（`¥ JPY`）＋ `USD` 併記の公式料金カードと独立した週次 API 家計簿を内蔵。
-4. **`0 RAW I/O` マルチセッション統合・2 モード書き出し＆デスクトップ連携**：複数カードの重複排除統合、システムアルバムへの**クイック書き出し**、HTML/CSV レポート＋ `cull-handoff.json` を出力する**ワークフロー書き出し**に対応し、デスクトップ [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE) や [`PhotoCullGeRE Studio`](https://github.com/Hastin-moe/PhotoCullGeRE-Studio) へ片方向引き継ぎ、さらに独立 GPLv3 分光フィルム暗室 **`GeRE-Film 2.0`** *（公開準備中・詳細は [PhotoCull-Roadmap](https://github.com/Hastin-moe/PhotoCull-Roadmap)）* へ連携します。
+2. **共通 Rust `strict_v2` 光学コア＆ 100% オフライン視覚解析**：主要メーカー RAW の埋め込みプレビューを高速抽出し縦位置 EXIF を無劣化補正。Android は GMS 通信不要のオフライン同梱 ML Kit 顔・目開閉および浅被写界深度ゲート付き文字認識を内蔵し、Apple の `Vision` ANE と同じ Rust `strict_v2` コアへ直結。顔を隠さない **`1:1` 瞳光学スライス**と 0.5 点刻みダイヤルを備えます。
+3. **単画面セットアップ・4 大公式 5 軸 AI 講評＆ 4 層スコア透明表示**：両 OS 共通の単画面セットアップ（5 つのシーン別枚数モード＋ `コスプレ / コマーシャル / ロケポートレート / イベント記録` の 4 種ポートレートサブスタイル）を採用。**Gemini / DeepSeek / Xiaomi MiMo / Qwen** 公式 HTTPS エンドポイントにのみ直結し、目つぶり・後ピン候補を事前除外してトークンを節約。**5 軸サブスコア＋厳格ブール `keep`**（明確な誤写は事前除外・光学高評価との乖離は `要確認` として保護）と全経路の後ピン上限保護を適用し、**`有効スコア・AI 原評・ローカル厳選・分類＆XMP 星数`** を並列表示します。実写 EXIF ガード、`PhotoCullGeRE` / `PhotoCullGeRE Studio` 書き出し済みフォルダの再講評モード（手動ロック保護）、日本円（`¥ JPY`）＋ `USD` 併記料金表と独立週次 API 家計簿を内蔵。
+4. **`0 RAW I/O` マルチセッション統合・2 モード書き出し＆片方向デスクトップ連携**：複数カードの重複排除統合、システムアルバムへの**クイック書き出し**、HTML/CSV レポート＋ `SHA-256` べき等な `cull-handoff.json` を出力する**ワークフロー書き出し**に対応し、デスクトップ [`PhotoCullRE`](https://github.com/Hastin-moe/PhotoCullRE)（`≤ 140W`）や [`PhotoCullGeRE Studio`](https://github.com/Hastin-moe/PhotoCullGeRE-Studio)（`> 140W`）へ片方向引き継ぎ、さらに独立 GPLv3 分光フィルム暗室 **`GeRE-Film 2.0`** *（公開準備中・詳細は [PhotoCull-Roadmap](https://github.com/Hastin-moe/PhotoCull-Roadmap)）* へ連携します。
